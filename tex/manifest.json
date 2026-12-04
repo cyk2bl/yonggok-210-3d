@@ -1,0 +1,87 @@
+{
+ "facade_84": {
+  "file": "facade_84.jpg",
+  "tile_m": [
+   3.3,
+   2.83
+  ],
+  "rough": "facade_84_rough.jpg"
+ },
+ "facade_99": {
+  "file": "facade_99.jpg",
+  "tile_m": [
+   3.6,
+   2.83
+  ],
+  "rough": "facade_99_rough.jpg"
+ },
+ "facade_side": {
+  "file": "facade_side.jpg",
+  "tile_m": [
+   3.6,
+   2.83
+  ],
+  "rough": "facade_side_rough.jpg"
+ },
+ "core": {
+  "file": "core.jpg",
+  "tile_m": [
+   2.4,
+   2.4
+  ]
+ },
+ "pilotis": {
+  "file": "pilotis.jpg",
+  "tile_m": [
+   2.4,
+   2.4
+  ]
+ },
+ "roof": {
+  "file": "roof.jpg",
+  "tile_m": [
+   4.0,
+   4.0
+  ]
+ },
+ "ground_lawn": {
+  "file": "ground_lawn.jpg",
+  "tile_m": [
+   4.0,
+   4.0
+  ]
+ },
+ "ground_paving": {
+  "file": "ground_paving.jpg",
+  "tile_m": [
+   2.4,
+   2.4
+  ]
+ },
+ "road_asphalt": {
+  "file": "road_asphalt.jpg",
+  "tile_m": [
+   4.0,
+   4.0
+  ]
+ },
+ "retaining_wall": {
+  "file": "retaining_wall.jpg",
+  "tile_m": [
+   3.2,
+   1.6
+  ]
+ },
+ "source": {
+  "facade_84": "procedural+canva(ref,palette,tone)",
+  "facade_99": "procedural+canva(ref,palette,tone)",
+  "facade_side": "procedural+canva(tone)",
+  "core": "canva+procedural",
+  "pilotis": "procedural",
+  "roof": "procedural",
+  "ground_lawn": "canva+procedural",
+  "ground_paving": "procedural+canva(palette)",
+  "road_asphalt": "canva+procedural",
+  "retaining_wall": "procedural+canva(palette)"
+ }
+}
