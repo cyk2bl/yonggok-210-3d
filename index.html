@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>용곡호반 210동 3D 모형</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: drawing-sheet feel — model viewport as the main sheet, a title-block style side panel, source drawings below. */
+:root{
+  --bg:#EDF0F3; --panel:#FFFFFF; --ink:#16202B; --muted:#5A6676; --line:#D3DAE2;
+  --accent:#2C55E0; --accent-soft:#DCE4FF; --amber:#D98A00; --amber-soft:#FFF1D6;
+  --ok:#1C7D52; --ok-soft:#DDF3E8; --warn:#B0461A; --warn-soft:#FBE6DC;
+  --scene-bg:#E3E8ED; --ground:#D5DDD0; --road:#B7BEC6; --mass:#F5F6F8; --ctx:#C8CFD7; --edge:#7C8896;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --panel:#171E26; --ink:#E4E9EF; --muted:#98A4B3; --line:#2A3542;
+  --accent:#7F9CFF; --accent-soft:#1F2B52; --amber:#F2B23A; --amber-soft:#3A2B0C;
+  --ok:#55C08E; --ok-soft:#14352A; --warn:#F08A5D; --warn-soft:#3D2117;
+  --scene-bg:#19212A; --ground:#28322A; --road:#38414B; --mass:#D6DCE3; --ctx:#6E7A87; --edge:#4A5563; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --panel:#171E26; --ink:#E4E9EF; --muted:#98A4B3; --line:#2A3542;
+  --accent:#7F9CFF; --accent-soft:#1F2B52; --amber:#F2B23A; --amber-soft:#3A2B0C;
+  --ok:#55C08E; --ok-soft:#14352A; --warn:#F08A5D; --warn-soft:#3D2117;
+  --scene-bg:#19212A; --ground:#28322A; --road:#38414B; --mass:#D6DCE3; --ctx:#6E7A87; --edge:#4A5563; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1280px;margin:0 auto;display:grid;gap:20px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.fact{font-family:var(--mono);font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.viewport{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--scene-bg);aspect-ratio:4/3;max-width:100%;min-height:360px}
+@media (max-width:600px){.viewport{aspect-ratio:3/4}}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:2px 6px;border-radius:3px;
+  background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);border:1px solid var(--line)}
+.lbl.big{font-size:14px}
+.lbl.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lbl.amb{background:var(--amber);color:#1a1200;border-color:var(--amber)}
+.lbl.quiet{background:transparent;border-color:transparent;color:var(--muted);font-weight:500}
+.tip{position:absolute;pointer-events:none;font-size:12px;padding:6px 8px;border-radius:4px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12);font-variant-numeric:tabular-nums}
+.hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.hud span{font-family:var(--mono);font-size:11px;padding:3px 7px;border-radius:3px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);color:var(--muted)}
+aside{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+.card h2{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:0;font-weight:600}
+.unit{display:grid;gap:8px}
+.unit .no{font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.unit .no small{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+.chip.acc{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.chip.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.est{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13.5px}
+dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;font-family:var(--mono);font-size:13px}
+.note{font-size:12px;color:var(--muted);margin:0}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:inherit;font-size:13px;font-weight:600;padding:8px 10px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
+.row label{display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.time{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+section h2.sec{font-size:17px;margin:0 0 10px;font-weight:700}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.sheets{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+figure img{display:block;width:100%;height:auto;max-width:100%;background:#fff}
+figcaption{padding:10px 14px;font-size:13px;color:var(--muted)}
+figcaption b{color:var(--ink)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em;background:color-mix(in srgb,var(--bg) 60%,var(--panel))}
+tr:last-child td{border-bottom:none}
+td.k{white-space:nowrap;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">천안 일봉공원 호반써밋 센트럴파크 2BL · 210동</div>
+    <h1>210동 3D 모형 · 1403호 위치와 동지 그림자</h1>
+    <p class="sub">2차 사업계획 변경 배치도(G-016 지반층배치도·G-017 인동거리배치도, 2022.05)에서 세대 윤곽을 추출해 층고 범례대로 쌓은 매스 모형입니다. 방·거실 배치는 들어 있지 않습니다.</p>
+    <div class="facts">
+      <span class="fact">99-102U-35F</span>
+      <span class="fact">99A ×2 · 99B ×1</span>
+      <span class="fact">1층 전체 필로티 5.20m</span>
+      <span class="fact">기준층 2.83m</span>
+      <span class="fact">높이 약 101.7m (옥탑 제외)</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <div>
+      <div class="viewport" id="vp">
+        <canvas id="scene" aria-label="210동 3D 모형. 드래그해서 회전, 휠·핀치로 확대, 세대를 누르면 정보가 바뀝니다."></canvas>
+        <div class="labels" id="labels"></div>
+        <div class="tip" id="tip" hidden></div>
+        <div class="hud"><span id="hudSun">동지 14:00</span><span>드래그 회전 · 휠 확대 · 세대 클릭</span></div>
+      </div>
+      <div class="legend" style="margin-top:8px">
+        <span><i style="background:var(--amber)"></i>1403호</span>
+        <span><i style="background:var(--accent)"></i>3라인 99A</span>
+        <span><i style="background:var(--mass)"></i>210동 1·2라인</span>
+        <span><i style="background:var(--ctx)"></i>209·211동, 돌봄센터</span>
+        <span><i style="background:var(--road)"></i>12M 도로 (1층보다 1.66m 낮음)</span>
+      </div>
+    </div>
+
+    <aside>
+      <div class="card" aria-live="polite">
+        <h2>선택 세대</h2>
+        <div class="unit" id="unit"></div>
+      </div>
+      <div class="card">
+        <h2>시점</h2>
+        <div class="btns" id="views">
+          <button type="button" id="v-aerial" data-v="aerial" aria-pressed="true">남서쪽 조감</button>
+          <button type="button" id="v-line3" data-v="line3" aria-pressed="false">3라인 정면</button>
+          <button type="button" id="v-unit" data-v="unit" aria-pressed="false">1403호 근접</button>
+          <button type="button" id="v-top" data-v="top" aria-pressed="false">위에서 (북↑)</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>동지(12.22) 햇빛</h2>
+        <div class="row"><span>시각</span><span class="time" id="tval">14:00</span></div>
+        <input type="range" id="t" min="480" max="960" step="10" value="840" aria-label="동지 시각">
+        <div class="row"><span>태양 방위 / 고도</span><span class="time" id="sunv">–</span></div>
+        <div class="row"><label for="shadow"><input type="checkbox" id="shadow" checked> 그림자</label>
+          <label for="ladder"><input type="checkbox" id="ladder"> 지상 53m 선</label></div>
+        <p class="note">그림자는 209·210·211동과 돌봄센터만 반영한 시각화입니다. 일조시간 판정에는 쓰지 마십시오. 53m 선은 천안동남소방서 보유 고가사다리차 제원 높이이며, 수평거리와 아웃트리거 전개 조건은 반영하지 않았습니다.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section>
+    <h2 class="sec">도면 근거</h2>
+    <div class="sheets">
+      <figure>
+        <img src="g017.jpg" alt="G-017 인동거리배치도 210동 부분. 파란색 세대 3개와 99-102U-35F 표기" loading="lazy">
+        <figcaption><b>G-017 인동거리배치도</b> (2차 변경, 2022.05). 파란 채움 = 99㎡형 세대. 표기 <b>99-102U-35F</b>, 세대별 35F 99A·99B·99A. 도면 왼쪽이 북쪽입니다.</figcaption>
+      </figure>
+      <figure>
+        <img src="g016.jpg" alt="G-016 지반층배치도 210동 부분. 1층 필로티 외곽선과 돌봄센터" loading="lazy">
+        <figcaption><b>G-016 지반층배치도</b> (같은 차수). 1층 필로티 외곽선, 돌봄센터, 12M 도로. 방위표 N은 도면 왼쪽, 축척 1/750(A1)·1/1,500(A3).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">모형에 쓴 값과 확인 수준</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>항목</th><th>모형 값</th><th>근거</th><th>수준</th></tr></thead>
+        <tbody>
+          <tr><td class="k">동 구성</td><td>35층, 102세대, 99A 2개 라인 + 99B 1개 라인</td><td>G-017 표기 99-102U-35F · 사업계획 변경(2차) 내역서 007 "205·210동 99A+99B 3호조합"</td><td><span class="chip ok">확정</span></td></tr>
+          <tr><td class="k">층고</td><td>1층 5,200 / 기준층 2,830 / 최상층 150 / 지붕마감 100 (mm)</td><td>G-017 범례 "205, 210, 211, 212동 높이 · 광장주변 전체 필로티"</td><td><span class="chip ok">확정</span></td></tr>
+          <tr><td class="k">높이</td><td>약 101.7m</td><td>5.20 + 2.83 × 34 + 0.15 + 0.10 (옥탑 제외 계산값)</td><td><span class="chip est">계산</span></td></tr>
+          <tr><td class="k">방위</td><td>도면 왼쪽 = 북</td><td>G-016 방위표</td><td><span class="chip ok">확정</span></td></tr>
+          <tr><td class="k">세대 윤곽</td><td>세대당 약 108~110㎡ (발코니 포함 외곽)</td><td>G-017 래스터(300dpi)에서 색 분리 추출. A4 출력본 실축척 1:2,121, 1px ≈ 0.18m → 윤곽 오차 ±0.5m 내외</td><td><span class="chip est">추정</span></td></tr>
+          <tr><td class="k">3라인 위치</td><td>북서쪽 날개(99A), 거실 남서향</td><td>2021.8 일조보고서 "3호 남서" · 99A 날개 중 남서면을 가진 것은 하나뿐 · 3라인 측 도로 단차(협의회 실측 2026.7.9)와 위치 일치</td><td><span class="chip est">추정(강)</span></td></tr>
+          <tr><td class="k">1·2라인 배정</td><td>북동 날개 = 1라인, 남쪽 날개(99B) = 2라인</td><td>2021.8 보고서 1·2호 모두 남동향. 2호 일조값이 크게 낮은 점(211동 가림)으로 배정</td><td><span class="chip warn">미확인</span></td></tr>
+          <tr><td class="k">지반 레벨</td><td>1층 EL+53.90, 도로 EL+52.24 (단차 1.66m)</td><td>협의회 현장 실측(2026.7.9) · 국민신문고 1AA-2607-0425212 기재. 단지 안 지형 경사는 평탄하게 단순화</td><td><span class="chip ok">확정(실측)</span></td></tr>
+          <tr><td class="k">일조값</td><td>세대 클릭 시 표시</td><td>2021.8 단지 내 일조분석보고서(제2021-820호) 기재값. 2023.5 보고서도 210동 확보 57세대로 같음</td><td><span class="chip ok">보고서 기재값</span></td></tr>
+          <tr><td class="k">실내 평면</td><td>반영 안 함</td><td>5차 변경 건축도면(68.5MB)의 210동 동평면도가 필요. Drive 커넥터 다운로드 한도(10MB) 초과로 이번 모형에 넣지 못함</td><td><span class="chip warn">미반영</span></td></tr>
+          <tr><td class="k">주변 동</td><td>209동 35F·35F·27F, 211동 35F×3, 돌봄센터 1개층</td><td>G-017 표기. 돌봄센터 높이는 도면에 없어 1개층(4.5m)으로 둠</td><td><span class="chip est">일부 가정</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const M = {"scale_m_per_px":0.17957807069999998,"buildings":{"210":{"first_floor_m":5.2,"typ_floor_m":2.83,"wings":[{"type":"99A","floors":35,"poly":[[19.08,-5.75],[17.82,-7.01],[17.29,-7.01],[16.75,-7.55],[16.75,-8.09],[16.21,-8.63],[15.67,-8.63],[15.49,-9.34],[12.98,-11.86],[9.56,-8.27],[9.56,-6.65],[7.41,-4.32],[7.77,-3.96],[7.77,-2.52],[5.43,-0.36],[5.43,0.71],[4.89,1.79],[8.31,5.2],[12.62,0.71],[12.62,-0.01],[15.85,-3.24],[16.93,-3.6]],"c":[11.49,-3.49],"area_m2":109.2},{"type":"99B","floors":35,"poly":[[5.79,7.36],[2.74,4.3],[2.02,4.12],[1.66,4.48],[0.59,4.48],[-1.57,6.82],[-3.19,6.82],[-3.55,6.46],[-5.7,8.61],[-7.32,8.61],[-10.73,11.85],[-10.73,12.39],[-4.98,17.59],[-4.98,18.31],[-4.62,17.05],[-3.72,16.87],[-3.55,16.16],[-3.01,16.16],[-2.11,15.44],[-1.75,14.0],[0.59,12.03],[1.48,12.03]],"c":[-2.65,10.58],"area_m2":107.9},{"type":"99A","floors":35,"poly":[[-2.11,-1.98],[-2.65,-2.7],[-2.65,-3.78],[-4.98,-5.93],[-4.98,-7.55],[-4.62,-7.91],[-6.96,-10.06],[-6.78,-11.86],[-10.37,-15.45],[-16.3,-9.52],[-15.76,-9.52],[-15.58,-8.81],[-14.68,-8.63],[-14.68,-7.73],[-13.6,-6.47],[-12.88,-6.47],[-11.99,-5.39],[-11.63,-5.39],[-9.83,-3.24],[-9.83,-2.7],[-5.7,1.43]],"c":[-8.84,-7.09],"area_m2":109.9}],"core":[[7.05,-4.32],[-4.62,-6.83],[-4.62,-6.11],[-2.29,-3.96],[-1.75,-1.8],[-5.52,1.79],[-6.96,0.53],[-7.5,0.53],[-4.8,6.64],[-3.72,6.1],[-1.75,6.46],[0.41,4.12],[1.84,3.77],[2.92,3.94],[5.25,6.28],[5.79,6.28],[6.87,5.02],[6.87,4.3],[4.54,1.61],[5.07,-0.54],[7.41,-2.7]],"c":[-0.0,0.0]},"209":{"first_floor_m":3.58,"typ_floor_m":2.83,"wings":[{"type":"84B","floors":35,"poly":[[14.95,-55.32],[14.41,-55.5],[13.51,-56.75],[12.26,-57.65],[11.9,-58.55],[11.0,-58.91],[10.64,-59.81],[8.85,-57.83],[8.67,-57.11],[6.69,-57.29],[2.38,-53.52],[2.92,-52.44],[2.92,-50.83],[2.38,-50.29],[2.38,-49.39],[1.66,-48.13],[5.07,-44.72],[6.15,-46.16],[9.38,-49.03],[9.38,-50.29],[11.36,-52.26],[12.62,-52.26],[12.62,-52.62],[14.05,-53.88]],"c":[7.67,-52.55],"area_m2":97.2},{"type":"84B","floors":27,"poly":[[-6.6,-42.92],[-7.14,-43.82],[-7.14,-44.72],[-8.03,-45.62],[-8.03,-47.23],[-7.14,-47.95],[-11.81,-52.08],[-13.42,-51.9],[-15.58,-54.6],[-17.73,-52.62],[-17.73,-51.72],[-18.63,-51.54],[-18.63,-51.01],[-19.35,-50.83],[-19.53,-50.29],[-20.07,-50.11],[-19.89,-49.57],[-17.55,-47.59],[-17.55,-47.23],[-16.12,-47.06],[-16.12,-46.7],[-14.14,-44.72],[-14.14,-44.0],[-10.19,-40.05]],"c":[-12.75,-47.52],"area_m2":95.7},{"type":"84F","floors":35,"poly":[[4.36,-34.66],[2.74,-36.28],[2.74,-37.9],[3.46,-38.79],[0.59,-41.67],[-1.03,-40.23],[-2.65,-40.23],[-4.62,-42.21],[-5.52,-42.21],[-6.42,-42.92],[-10.01,-40.05],[-5.7,-35.56],[-5.52,-35.02],[-4.08,-35.02],[-3.01,-34.13],[-2.83,-33.59],[-2.29,-33.41],[-1.93,-31.79],[-0.13,-30.0],[-0.13,-30.35]],"c":[-2.21,-37.21],"area_m2":93.1}],"core":[[6.33,-44.9],[5.97,-45.26],[4.89,-44.36],[1.3,-47.95],[2.02,-50.47],[2.56,-51.01],[2.02,-53.88],[-7.68,-49.39],[-6.78,-48.13],[-7.68,-47.06],[-7.68,-45.8],[-6.78,-44.9],[-6.78,-44.0],[-5.34,-42.57],[-4.44,-42.57],[-2.47,-40.59],[-1.21,-40.59],[0.23,-42.03],[0.76,-42.03],[2.74,-40.05],[3.28,-40.05]],"c":[0.06,-47.49]},"211":{"first_floor_m":5.2,"typ_floor_m":2.83,"wings":[{"type":"84F","floors":35,"poly":[[7.59,50.28],[2.92,47.22],[2.56,47.58],[2.56,48.66],[1.3,50.1],[0.05,50.28],[-2.11,52.43],[-3.72,52.43],[-4.98,50.99],[-5.52,51.17],[-8.03,53.69],[-7.5,54.59],[-7.5,56.2],[-8.75,57.46],[-8.75,58.0],[-6.78,59.97],[-6.06,60.15],[-4.44,62.49],[-4.44,62.13],[-2.65,60.69],[-2.65,59.79],[-0.31,57.46],[0.94,57.46],[3.1,54.95],[5.25,53.15]],"c":[-1.36,54.53],"area_m2":108.3},{"type":"84B","floors":35,"poly":[[15.49,42.73],[12.44,39.68],[11.9,39.68],[10.82,38.06],[9.03,40.04],[8.85,40.76],[6.87,40.58],[2.56,44.35],[3.1,45.43],[3.1,47.22],[7.95,50.28],[9.56,48.84],[9.56,47.58],[11.54,45.61],[12.8,45.61],[14.23,43.99],[14.59,42.91]],"c":[8.63,44.23],"area_m2":80.5},{"type":"84B","floors":35,"poly":[[-6.42,44.35],[-6.96,43.63],[-6.96,42.73],[-7.86,41.84],[-7.86,40.22],[-6.96,39.5],[-11.63,35.37],[-13.24,35.55],[-15.4,33.04],[-15.94,33.4],[-16.12,34.29],[-16.83,34.29],[-17.55,35.55],[-19.89,37.35],[-19.71,37.89],[-17.19,40.4],[-15.94,40.4],[-15.4,40.76],[-15.4,41.3],[-13.96,42.73],[-13.96,43.81],[-10.91,46.33],[-9.83,47.94]],"c":[-12.51,40.07],"area_m2":96.2}],"core":[[2.92,43.09],[-6.78,38.78],[-6.6,39.68],[-7.5,40.4],[-7.5,41.66],[-6.6,42.55],[-6.06,44.53],[-9.65,48.3],[-10.19,48.12],[-11.09,46.68],[-11.45,46.68],[-11.45,47.22],[-7.86,52.61],[-5.16,50.64],[-3.55,52.07],[-2.29,52.07],[-0.13,49.92],[0.94,49.92],[2.2,48.48],[2.2,47.4],[2.74,46.86],[2.2,44.17],[2.92,43.63]],"c":[-4.81,45.1]}},"care":[[-7.14,19.21],[-8.39,17.77],[-10.19,19.57],[-10.19,20.29],[-11.09,20.47],[-11.27,21.36],[-11.99,21.36],[-12.34,22.08],[-14.5,22.08],[-24.2,12.21],[-28.51,15.8],[-30.66,15.8],[-31.02,13.46],[-32.1,13.46],[-32.28,12.21],[-32.82,13.1],[-35.33,13.46],[-35.33,14.72],[-37.49,15.8],[-36.77,19.21],[-35.15,19.21],[-34.43,17.95],[-32.28,17.95],[-32.1,19.39],[-21.5,29.98],[-19.17,29.98],[-16.47,33.04],[-15.76,32.86],[-15.04,31.6],[-16.12,31.24],[-16.3,30.34],[-17.19,30.16],[-17.37,29.27],[-18.27,28.91],[-18.63,25.31],[-16.47,25.14],[-14.5,22.08],[-12.34,22.08],[-10.73,22.98],[-10.55,22.08],[-9.65,21.9],[-9.47,21.0],[-8.57,20.83]],"site_edge":[[-36.77,-77.58],[-37.31,-73.99],[-37.84,-70.4],[-38.38,-66.81],[-38.92,-63.22],[-39.28,-59.63],[-39.82,-56.03],[-40.36,-52.44],[-40.9,-48.85],[-41.26,-45.26],[-41.8,-41.67],[-42.51,-38.08],[-42.87,-34.48],[-43.5,-30.89],[-43.95,-27.3],[-44.49,-23.71],[-44.85,-20.12],[-45.39,-16.53],[-45.93,-12.94],[-46.46,-9.34],[-47.0,-5.75],[-47.36,-2.16],[-48.08,1.43],[-48.44,5.02],[-48.98,8.61],[-49.52,12.21],[-49.88,15.8],[-50.42,19.39],[-50.59,22.98],[-50.77,26.57],[-50.77,30.16],[-50.95,33.75],[-50.95,37.35],[-50.86,40.94],[-50.77,44.53],[-50.77,48.12],[-50.59,51.71],[-50.59,55.3],[-50.59,58.9],[-50.42,62.49],[-50.59,66.08],[-50.24,69.67],[-50.15,73.26],[-50.42,76.85],[-54.1,80.45],[-57.24,84.04],[-56.34,87.63],[-55.98,91.22],[-55.62,94.81],[-55.26,98.4]],"sun2021":{"1":{"2":[98,82,"N","남동"],"3":[98,82,"N","남동"],"4":[98,82,"N","남동"],"5":[100,82,"N","남동"],"6":[112,87,"N","남동"],"7":[127,94,"N","남동"],"8":[136,94,"N","남동"],"9":[149,94,"N","남동"],"10":[158,94,"N","남동"],"11":[158,94,"N","남동"],"12":[158,94,"N","남동"],"13":[158,94,"N","남동"],"14":[158,94,"N","남동"],"15":[170,106,"N","남동"],"16":[192,118,"N","남동"],"17":[198,126,"Y","남동"],"18":[210,138,"Y","남동"],"19":[217,172,"Y","남동"],"20":[217,172,"Y","남동"],"21":[217,172,"Y","남동"],"22":[217,172,"Y","남동"],"23":[217,172,"Y","남동"],"24":[217,172,"Y","남동"],"25":[221,172,"Y","남동"],"26":[225,172,"Y","남동"],"27":[230,177,"Y","남동"],"28":[287,203,"Y","남동"],"29":[313,246,"Y","남동"],"30":[376,270,"Y","남동"],"31":[413,358,"Y","남동"],"32":[427,360,"Y","남동"],"33":[428,360,"Y","남동"],"34":[433,360,"Y","남동"],"35":[433,360,"Y","남동"]},"2":{"2":[46,46,"N","남동"],"3":[46,46,"N","남동"],"4":[46,46,"N","남동"],"5":[46,46,"N","남동"],"6":[46,46,"N","남동"],"7":[46,46,"N","남동"],"8":[46,46,"N","남동"],"9":[46,46,"N","남동"],"10":[46,46,"N","남동"],"11":[46,46,"N","남동"],"12":[46,46,"N","남동"],"13":[46,46,"N","남동"],"14":[52,46,"N","남동"],"15":[61,46,"N","남동"],"16":[69,46,"N","남동"],"17":[70,46,"N","남동"],"18":[70,46,"N","남동"],"19":[72,48,"N","남동"],"20":[85,60,"N","남동"],"21":[95,63,"N","남동"],"22":[98,63,"N","남동"],"23":[109,63,"N","남동"],"24":[120,63,"N","남동"],"25":[123,63,"N","남동"],"26":[123,63,"N","남동"],"27":[123,63,"N","남동"],"28":[123,63,"N","남동"],"29":[123,63,"N","남동"],"30":[130,63,"N","남동"],"31":[192,76,"N","남동"],"32":[316,184,"Y","남동"],"33":[412,349,"Y","남동"],"34":[419,359,"Y","남동"],"35":[419,359,"Y","남동"]},"3":{"2":[196,136,"Y","남서"],"3":[196,136,"Y","남서"],"4":[196,136,"Y","남서"],"5":[196,136,"Y","남서"],"6":[196,136,"Y","남서"],"7":[196,136,"Y","남서"],"8":[196,136,"Y","남서"],"9":[196,136,"Y","남서"],"10":[196,136,"Y","남서"],"11":[196,136,"Y","남서"],"12":[196,136,"Y","남서"],"13":[196,136,"Y","남서"],"14":[196,136,"Y","남서"],"15":[196,136,"Y","남서"],"16":[196,136,"Y","남서"],"17":[196,136,"Y","남서"],"18":[196,136,"Y","남서"],"19":[196,136,"Y","남서"],"20":[196,136,"Y","남서"],"21":[196,136,"Y","남서"],"22":[196,136,"Y","남서"],"23":[196,136,"Y","남서"],"24":[196,136,"Y","남서"],"25":[196,136,"Y","남서"],"26":[196,136,"Y","남서"],"27":[196,136,"Y","남서"],"28":[215,155,"Y","남서"],"29":[247,187,"Y","남서"],"30":[247,187,"Y","남서"],"31":[247,187,"Y","남서"],"32":[247,187,"Y","남서"],"33":[276,216,"Y","남서"],"34":[387,327,"Y","남서"],"35":[433,360,"Y","남서"]}}};
+(function(){
+  const vp = document.getElementById('vp'), canvas = document.getElementById('scene');
+  const labelsEl = document.getElementById('labels'), tip = document.getElementById('tip');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.THREE) { vp.insertAdjacentHTML('beforeend','<p style="position:absolute;inset:auto 16px 50% 16px;text-align:center">3D 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.</p>'); return; }
+
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 4/3, 1, 3000);
+  const controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = !reduce; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI*0.495; controls.minDistance = 12; controls.maxDistance = 700;
+
+  // ---------- materials (theme-aware)
+  const mats = {
+    ground: new THREE.MeshStandardMaterial({roughness:1}),
+    road: new THREE.MeshStandardMaterial({roughness:1}),
+    wall: new THREE.MeshStandardMaterial({roughness:1}),
+    mass: new THREE.MeshStandardMaterial({roughness:.85}),
+    core: new THREE.MeshStandardMaterial({roughness:.85}),
+    line3: new THREE.MeshStandardMaterial({roughness:.7}),
+    sel: new THREE.MeshStandardMaterial({roughness:.5, emissiveIntensity:.35}),
+    hover: new THREE.MeshStandardMaterial({roughness:.6}),
+    ctx: new THREE.MeshStandardMaterial({roughness:.95}),
+    col: new THREE.MeshStandardMaterial({roughness:.9}),
+    edge: new THREE.LineBasicMaterial({transparent:true, opacity:.55}),
+    edge3: new THREE.LineBasicMaterial({transparent:true, opacity:.6}),
+    ladder: new THREE.MeshBasicMaterial({transparent:true, opacity:.18, side:THREE.DoubleSide, depthWrite:false}),
+    ladderLine: new THREE.LineBasicMaterial({})
+  };
+  function applyTheme(){
+    const c = n => new THREE.Color(css(n));
+    scene.background = c('--scene-bg');
+    mats.ground.color = c('--ground'); mats.road.color = c('--road'); mats.wall.color = c('--road').multiplyScalar(.85);
+    mats.mass.color = c('--mass'); mats.core.color = c('--mass').multiplyScalar(.9);
+    mats.line3.color = c('--accent').lerp(new THREE.Color(0xffffff), .35);
+    mats.sel.color = c('--amber'); mats.sel.emissive = c('--amber');
+    mats.hover.color = c('--accent').lerp(new THREE.Color(0xffffff), .6);
+    mats.ctx.color = c('--ctx'); mats.col.color = c('--mass').multiplyScalar(.8);
+    mats.edge.color = c('--edge'); mats.edge3.color = c('--accent');
+    mats.ladder.color = c('--warn'); mats.ladderLine.color = c('--warn');
+  }
+
+  // ---------- helpers. world: x = 동(East), z = 남(South), y = 위
+  function shapeOf(poly){ const s = new THREE.Shape(); poly.forEach((p,i)=> i? s.lineTo(p[0], -p[1]) : s.moveTo(p[0], -p[1])); return s; }
+  function prism(poly, y0, h, mat){
+    const g = new THREE.ExtrudeGeometry(shapeOf(poly), {depth:h, bevelEnabled:false});
+    g.rotateX(-Math.PI/2); g.translate(0, y0, 0);
+    const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+  }
+  function loop(poly, y, mat){
+    const pts = poly.map(p=> new THREE.Vector3(p[0], y, p[1])); pts.push(pts[0].clone());
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+  }
+  const centroid = poly => poly.reduce((a,p)=>[a[0]+p[0]/poly.length, a[1]+p[1]/poly.length],[0,0]);
+
+  // ---------- ground, road, retaining step
+  const E = M.site_edge.slice().sort((a,b)=>a[1]-b[1]);
+  const north = [E[0][0], -400], south = [E[E.length-1][0], 400];
+  const sitePoly = [north, ...E, south, [400,400], [400,-400]];
+  const roadPoly = [north, [-500,-400], [-500,400], south, ...E.slice().reverse()];
+  const site = prism(sitePoly, -0.6, 0.6, mats.ground); site.castShadow=false; scene.add(site);
+  const road = prism(roadPoly, -2.26, 0.6, mats.road); road.castShadow=false; scene.add(road);
+  // retaining wall face along the site edge (from road level to 1층 level)
+  {
+    const pos=[]; const line=[north,...E,south];
+    for(let i=0;i<line.length-1;i++){ const a=line[i], b=line[i+1];
+      pos.push(a[0],-1.66,a[1], b[0],-1.66,b[1], b[0],0,b[1],  a[0],-1.66,a[1], b[0],0,b[1], a[0],0,a[1]); }
+    const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.computeVertexNormals();
+    const w=new THREE.Mesh(g, mats.wall); mats.wall.side=THREE.DoubleSide; w.receiveShadow=true; scene.add(w);
+  }
+
+  // ---------- buildings
+  const pickables = []; const unitMesh = {};
+  const LINE_OF_WING = {0:1, 1:2, 2:3}; // 210동: [북동 99A, 남쪽 99B, 북서 99A] → 라인 (1·2는 추정)
+  function building(key){
+    const b = M.buildings[key], ff = b.first_floor_m, tf = b.typ_floor_m, main = key === '210';
+    const g = new THREE.Group();
+    const maxF = Math.max(...b.wings.map(w=>w.floors));
+    const top = ff + (maxF-1)*tf + 0.25;
+    if (b.core.length > 2) g.add(prism(b.core, 0, top, main ? mats.core : mats.ctx));
+    b.wings.forEach((w, wi)=>{
+      const wTop = ff + (w.floors-1)*tf;
+      // pilotis columns on 1층 (210·211동 전체 필로티, 209동은 27F 날개만)
+      const pil = (key !== '209') || w.floors === 27;
+      if (pil){ w.poly.forEach((p,i)=>{ if(i%3) return; const c=new THREE.Mesh(new THREE.BoxGeometry(.7,ff,.7), mats.col); c.position.set(p[0], ff/2, p[1]); c.castShadow=true; g.add(c); }); }
+      else g.add(prism(w.poly, 0, ff, main?mats.mass:mats.ctx));
+      if (main){
+        const line = LINE_OF_WING[wi];
+        for (let f=2; f<=w.floors; f++){
+          const y0 = ff + (f-2)*tf;
+          const mat = (line===3 && f===14) ? mats.sel : (line===3 ? mats.line3 : mats.mass);
+          const m = prism(w.poly, y0, tf, mat);
+          m.userData = {line, floor:f, type:w.type, base:mat};
+          g.add(m); pickables.push(m); unitMesh[f*100+line] = m;
+          g.add(loop(w.poly, y0+0.02, line===3?mats.edge3:mats.edge));
+        }
+        g.add(prism(w.poly, wTop+tf, 0.25, mats.core));
+      } else {
+        g.add(prism(w.poly, ff, (w.floors-1)*tf + 0.25, mats.ctx));
+        for (let f=2; f<=w.floors; f+=3) g.add(loop(w.poly, ff+(f-2)*tf+0.02, mats.edge));
+      }
+    });
+    scene.add(g); return {top};
+  }
+  const B210 = building('210'); building('209'); building('211');
+  const care = prism(M.care, 0, 4.5, mats.ctx); scene.add(care);
+
+  // north arrow on the ground
+  {
+    const s = new THREE.Shape(); s.moveTo(0,9); s.lineTo(3,-3); s.lineTo(0,-1); s.lineTo(-3,-3); s.lineTo(0,9);
+    const g = new THREE.ExtrudeGeometry(s,{depth:.3,bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(34,0.05,22);
+    const nm = new THREE.MeshStandardMaterial({color:0x2C55E0}); const n=new THREE.Mesh(g,nm); scene.add(n); mats.north=nm;
+  }
+
+  // 53m line
+  const ladderGrp = new THREE.Group(); ladderGrp.visible=false;
+  { const r = new THREE.Mesh(new THREE.CircleGeometry(34, 64), mats.ladder); r.rotation.x=-Math.PI/2; r.position.y=53; ladderGrp.add(r);
+    const pts=[]; for(let i=0;i<=64;i++){ const a=i/64*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a)*34,53,Math.sin(a)*34)); }
+    ladderGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mats.ladderLine)); }
+  scene.add(ladderGrp);
+
+  // ---------- lights & sun
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8f80, .55); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.0); sun.castShadow = true;
+  sun.shadow.mapSize.set(4096,4096); Object.assign(sun.shadow.camera,{left:-170,right:170,top:170,bottom:-170,near:10,far:900});
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.4; scene.add(sun); scene.add(sun.target);
+  const LAT = 36.80, LON = 127.15;
+  function sunPos(minKST){
+    const t = Date.UTC(2026,11,22,0,0,0) + (minKST - 540)*60000;
+    const d = t/86400000 + 2440587.5 - 2451545.0, rad=Math.PI/180;
+    const g = (357.529 + 0.98560028*d)*rad, q = 280.459 + 0.98564736*d;
+    const L = (q + 1.915*Math.sin(g) + 0.020*Math.sin(2*g))*rad, e = (23.439 - 0.00000036*d)*rad;
+    const ra = Math.atan2(Math.cos(e)*Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e)*Math.sin(L));
+    const gmst = (18.697374558 + 24.06570982441908*d) % 24;
+    const ha = ((gmst*15 + LON)*rad - ra), lat = LAT*rad;
+    const alt = Math.asin(Math.sin(lat)*Math.sin(dec) + Math.cos(lat)*Math.cos(dec)*Math.cos(ha));
+    let az = Math.atan2(-Math.sin(ha), Math.tan(dec)*Math.cos(lat) - Math.sin(lat)*Math.cos(ha));
+    az = (az/rad + 360) % 360; return {az, alt: alt/rad};
+  }
+  const tEl = document.getElementById('t'), tval = document.getElementById('tval'), sunv = document.getElementById('sunv'), hudSun = document.getElementById('hudSun');
+  function setSun(){
+    const m = +tEl.value, hh = String(Math.floor(m/60)).padStart(2,'0'), mm = String(m%60).padStart(2,'0');
+    const p = sunPos(m), r = Math.PI/180;
+    const dir = new THREE.Vector3(Math.sin(p.az*r)*Math.cos(p.alt*r), Math.sin(p.alt*r), -Math.cos(p.az*r)*Math.cos(p.alt*r));
+    sun.position.copy(dir.multiplyScalar(400)); sun.target.position.set(0,0,0);
+    sun.intensity = p.alt > 0 ? 1.05 : 0;
+    tval.textContent = hh+':'+mm; sunv.textContent = p.az.toFixed(0)+'° / '+p.alt.toFixed(1)+'°';
+    hudSun.textContent = '동지 '+hh+':'+mm+' · 태양 '+p.az.toFixed(0)+'° 고도 '+p.alt.toFixed(0)+'°';
+    dirty = true;
+  }
+  tEl.addEventListener('input', setSun);
+  document.getElementById('shadow').addEventListener('change', e=>{ sun.castShadow = e.target.checked; renderer.shadowMap.needsUpdate = true; dirty=true; });
+  document.getElementById('ladder').addEventListener('change', e=>{ ladderGrp.visible = e.target.checked; labels.ladder.el.hidden = !e.target.checked; dirty=true; });
+
+  // ---------- labels
+  const labels = {};
+  function addLabel(id, text, pos, cls){ const el=document.createElement('div'); el.className='lbl '+(cls||''); el.textContent=text; labelsEl.appendChild(el); labels[id]={el, pos:new THREE.Vector3(...pos)}; }
+  const W210 = M.buildings['210'].wings;
+  addLabel('d210','210동 · 35층',[0, B210.top+6, 0],'big');
+  addLabel('d209','209동',[M.buildings['209'].c[0], 106, M.buildings['209'].c[1]]);
+  addLabel('d211','211동',[M.buildings['211'].c[0], 106, M.buildings['211'].c[1]]);
+  addLabel('care','돌봄센터',[...[centroid(M.care)[0]], 7, centroid(M.care)[1]],'quiet');
+  const eMid = E[Math.floor(E.length*0.45)];
+  addLabel('road','12M 도로 · EL+52.24',[eMid[0]-12, -1.2, eMid[1]],'quiet');
+  addLabel('l3','3라인 99A',[W210[2].c[0], 5.2+30*2.83, W210[2].c[1]],'acc');
+  addLabel('sel','1403호',[W210[2].c[0], 5.2+12*2.83+1.4, W210[2].c[1]],'amb');
+  addLabel('ladder','지상 53m',[-34, 53, 0],'');
+  labels.ladder.el.hidden = true;
+  const v = new THREE.Vector3();
+  function placeLabels(){
+    const w = vp.clientWidth, h = vp.clientHeight;
+    for (const k in labels){ const L = labels[k]; if (L.el.hidden && k==='ladder') continue;
+      v.copy(L.pos).project(camera);
+      const vis = v.z < 1 && v.x > -1.1 && v.x < 1.1 && v.y > -1.1 && v.y < 1.1;
+      L.el.style.display = vis ? '' : 'none';
+      if (vis){ L.el.style.left = ((v.x+1)/2*w)+'px'; L.el.style.top = ((1-v.y)/2*h)+'px'; } }
+  }
+
+  // ---------- unit info
+  const unitEl = document.getElementById('unit');
+  const hm = m => Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+  let selected = 1403;
+  function showUnit(no){
+    const f = Math.floor(no/100), line = no%100, mesh = unitMesh[no]; if(!mesh) return;
+    const s = (M.sun2021[String(line)]||{})[String(f)];
+    const y0 = 5.2 + (f-2)*2.83;
+    const wingType = mesh.userData.type;
+    const lineChip = line===3 ? '<span class="chip acc">3라인 · 추정(강)</span>' : '<span class="chip warn">'+line+'라인 · 배정 미확인</span>';
+    const okChip = s ? (s[2]==='Y' ? '<span class="chip ok">일조 확보</span>' : '<span class="chip warn">일조 미확보</span>') : '';
+    unitEl.innerHTML =
+      '<div class="no">'+no+'호<small>'+wingType+' · '+f+'층</small></div>'+
+      '<div class="chips">'+lineChip+okChip+'</div>'+
+      '<dl>'+
+      '<dt>거실 향 (보고서)</dt><dd>'+(s? s[3]+'향':'–')+'</dd>'+
+      '<dt>바닥 높이 (지상)</dt><dd>'+y0.toFixed(2)+' m</dd>'+
+      '<dt>바닥 표고</dt><dd>EL +'+(53.90+y0).toFixed(2)+'</dd>'+
+      '<dt>동지 일조 총시간</dt><dd>'+(s? hm(s[0]):'–')+'</dd>'+
+      '<dt>동지 연속일조</dt><dd>'+(s? hm(s[1]):'–')+'</dd>'+
+      '</dl>'+
+      '<p class="note">일조값: 2021.8 단지 내 일조분석보고서 기재값(08~16시). 확보 기준은 연속 2시간 또는 총 4시간입니다.</p>';
+    labels.sel.el.textContent = no+'호';
+    labels.sel.pos.set(mesh.userData.cx, y0+1.4, mesh.userData.cz);
+  }
+  pickables.forEach(m=>{ const w = W210[[1,2,3].indexOf(m.userData.line)]; m.userData.cx=w.c[0]; m.userData.cz=w.c[1]; });
+  function select(no){
+    const prev = unitMesh[selected]; if(prev) prev.material = prev.userData.base = (prev.userData.line===3? mats.line3 : mats.mass);
+    selected = no; const m = unitMesh[no]; m.material = m.userData.base = mats.sel; showUnit(no); dirty = true;
+  }
+
+  // ---------- picking
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let hovered = null, downAt = null;
+  function pick(ev){ const r = canvas.getBoundingClientRect(); ndc.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(pickables,false)[0]; return hit? hit.object : null; }
+  canvas.addEventListener('pointermove', ev=>{
+    if (ev.pointerType !== 'mouse') return;
+    const o = pick(ev);
+    if (hovered && hovered !== o){ hovered.material = hovered.userData.base; hovered = null; }
+    if (o){ const no = o.userData.floor*100 + o.userData.line;
+      if (no !== selected){ o.material = mats.hover; } hovered = o;
+      const r = vp.getBoundingClientRect(); tip.hidden=false; tip.textContent = no+'호 · '+o.userData.type+(o.userData.line===3?'':' (라인 추정)');
+      tip.style.left = Math.min(ev.clientX - r.left + 12, r.width-140)+'px'; tip.style.top = (ev.clientY - r.top + 12)+'px'; canvas.style.cursor='pointer'; }
+    else { tip.hidden = true; canvas.style.cursor=''; }
+    dirty = true;
+  });
+  canvas.addEventListener('pointerleave', ()=>{ tip.hidden=true; if(hovered){hovered.material=hovered.userData.base; hovered=null; dirty=true;} });
+  canvas.addEventListener('pointerdown', ev=>{ downAt=[ev.clientX, ev.clientY]; });
+  canvas.addEventListener('pointerup', ev=>{ if(!downAt) return; const moved = Math.hypot(ev.clientX-downAt[0], ev.clientY-downAt[1]); downAt=null; if (moved>6) return; const o=pick(ev); if(o){ hovered=null; select(o.userData.floor*100+o.userData.line); } });
+
+  // ---------- views
+  const w3 = W210[2].c, n3 = [-Math.SQRT1_2, Math.SQRT1_2]; // 3라인 남서면 법선 (x=동, z=남)
+  const VIEWS = {
+    aerial: {p:[-215,150,185], t:[0,46,0]},
+    line3:  {p:[w3[0]+n3[0]*130, 52, w3[1]+n3[1]*130], t:[w3[0], 45, w3[1]]},
+    unit:   {p:[w3[0]+n3[0]*42, 46, w3[1]+n3[1]*42], t:[w3[0], 40.5, w3[1]]},
+    top:    {p:[0, 330, 0.5], t:[0,0,0]}
+  };
+  let anim = null;
+  function goView(k, instant){
+    const V = VIEWS[k]; document.querySelectorAll('#views button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.v===k)));
+    const p0 = camera.position.clone(), t0 = controls.target.clone(), p1 = new THREE.Vector3(...V.p), t1 = new THREE.Vector3(...V.t);
+    if (instant || reduce){ camera.position.copy(p1); controls.target.copy(t1); controls.update(); dirty=true; return; }
+    anim = {p0,t0,p1,t1,s:performance.now()};
+  }
+  document.getElementById('views').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goView(b.dataset.v); });
+
+  // ---------- loop
+  let dirty = true;
+  controls.addEventListener('change', ()=>{ dirty = true; });
+  function resize(){ const w = vp.clientWidth, h = vp.clientHeight; renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); dirty = true; }
+  new ResizeObserver(resize).observe(vp);
+  function frame(now){
+    if (anim){ const k = Math.min(1,(now-anim.s)/900), e = k<.5? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+      camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.t0, anim.t1, e); if(k>=1) anim=null; dirty=true; }
+    controls.update();
+    if (dirty){ renderer.render(scene, camera); placeLabels(); dirty = false; }
+    requestAnimationFrame(frame);
+  }
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const retheme = ()=>{ applyTheme(); dirty = true; };
+  mq.addEventListener ? mq.addEventListener('change', retheme) : mq.addListener(retheme);
+  new MutationObserver(retheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+  applyTheme(); resize(); goView('aerial', true); setSun(); select(1403);
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
