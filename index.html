@@ -16,7 +16,7 @@
   --accent:#2C55E0; --accent-soft:#DCE4FF; --amber:#C77F00; --amber-soft:#FFF1D6;
   --ok:#1C7D52; --ok-soft:#DDF3E8; --warn:#B0461A; --warn-soft:#FBE6DC;
   --scene-bg:#DCE3EA; --edge:#7C8896;
-  --c-ok:#2E9E6A; --c-near:#E8B33A; --c-fail:#D9573B; --c-zero:#5A4E8C; --c-none:#9AA3AE;
+  --c-ok:#2E9E6A; --c-near:#E8B33A; --c-fail:#D9573B; --c-ok-e:#9AD9B8; --c-fail-e:#F0AE9C; --c-zero:#5A4E8C; --c-none:#9AA3AE;
   --c-lit:#FFF3E2; --c-dark:#93A0BC;
   --sans:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -514,7 +514,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
 
   // ---------- unit colouring
   const COL = {};
-  function readCols(){ ['--c-ok','--c-near','--c-fail','--c-zero','--c-none','--c-lit','--c-dark'].forEach(k=>{ const c = lin(css(k)); COL[k] = [c.r,c.g,c.b]; }); }
+  function readCols(){ ['--c-ok','--c-near','--c-fail','--c-zero','--c-none','--c-lit','--c-dark','--c-ok-e','--c-fail-e'].forEach(k=>{ const c = lin(css(k)); COL[k] = [c.r,c.g,c.b]; }); }
   let mode = 'live', minute = 720;
   const hm = m => Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
   // ---------- 월별 일조 + 판단 기준(판례)
@@ -526,11 +526,25 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   function curStat(u, mi = month){ if (mi === 11) return {tot:u.row[1], con:u.row[2]}; return monthsReady ? MST[mi][u.idx] : null; }
   function judge(s, c = crit){ return c==='con' ? s.con>=120 : c==='tot' ? s.tot>=240 : (s.con>=120 || s.tot>=240); }
   function nearJ(s, c = crit){ return c==='con' ? s.con>=90 : c==='tot' ? s.tot>=180 : (s.con>=90 || s.tot>=180); }
+  // 그라몽 2023.05 추산: 세대별 표가 없는 동은 보고서 표 1-7의 동별 확보 세대 수(N)만큼 순위 위 세대를 확보로 칠함.
+  // 순위: 그 동의 2021.8 보고서 확보 수가 그라몽과 5세대 안으로 같으면(설계 변화 적음) 2021.8 보고서 값, 아니면 협의회 계산 값.
+  // (세대별 표가 있는 206·209동으로 맞혀 보면 206동 100%, 209동 93.8% 일치)
+  const G23E = new Map();
+  (function(){ const sc = (t,c)=> Math.max(c/120, t/240), by = {};
+    for (const u of UNITS) (by[u.dong] ||= []).push(u);
+    for (const [dk, us] of Object.entries(by)){
+      const S = D.sum[dk]; if (!S || !S.r23 || us.some(u=> u.row.length > 13)) continue;
+      const N = S.r23[0], useR21 = Math.abs(S.r21[0] - N) <= 5;
+      const key = u=>{ const r = u.row, c = sc(r[1], r[2]); return [useR21 && r[7] >= 0 ? sc(r[5], r[6]) : c, c, u.f]; };
+      us.map(u=> ({u, k:key(u)})).sort((a,b)=> b.k[0]-a.k[0] || b.k[1]-a.k[1] || b.k[2]-a.k[2])
+        .forEach((x,i)=> G23E.set(x.u, {ok: i < N, by: useR21 ? '2021.8 보고서' : '협의회 계산', N, n: us.length}));
+    }
+  })();
   function unitColor(u){
     const r = u.row;
     if (mode === 'live'){ const k = Math.max(0, Math.min(239, Math.floor((minute-480)/2))); return curBits(u)[k] ? COL['--c-lit'] : COL['--c-dark']; }
     if (mode === 'calc'){ const s = curStat(u); if (!s) return COL['--c-none']; if (judge(s)) return COL['--c-ok']; if (s.tot===0) return COL['--c-zero']; if (nearJ(s)) return COL['--c-near']; return COL['--c-fail']; }
-    if (mode === 'g23'){ if (r.length <= 13) return COL['--c-none']; return r[15] ? COL['--c-ok'] : COL['--c-fail']; }   // 그라몽 2023.05: 세대별 표가 있는 206·209동만
+    if (mode === 'g23'){ if (r.length > 13) return r[15] ? COL['--c-ok'] : COL['--c-fail']; const e = G23E.get(u); if (!e) return COL['--c-none']; return e.ok ? COL['--c-ok-e'] : COL['--c-fail-e']; }
     // report 2021.8 (only where line mapping is 확정/추정 and a value exists)
     if (r[7] < 0 || !(u.w.cf==='확정' || u.w.cf==='추정')) return COL['--c-none'];
     return r[7] ? COL['--c-ok'] : COL['--c-fail'];
@@ -583,13 +597,13 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     live: [['--c-lit','이 시각 거실면에 해가 듦'],['--c-dark','해가 안 듦(가림 또는 해가 면 뒤쪽)'],['--amber','1403호']],
     calc: [['--c-ok','기준 충족'],['--c-near','근접(연속 1.5시간·총 3시간 이상)'],['--c-fail','미달'],['--c-zero','0분']],   // setCrit()가 근접 문구를 바꿈
     rep:  [['--c-ok','보고서 확보'],['--c-fail','보고서 미확보'],['--c-none','보고서 값 없음·라인 미배정']],
-    g23:  [['--c-ok','그라몽 확보'],['--c-fail','그라몽 미확보'],['--c-none','세대별 값 없음(동별 합계만)']]
+    g23:  [['--c-ok','확보 (세대별 표)'],['--c-fail','미확보 (세대별 표)'],['--c-ok-e','추산 확보 (동별 합계)'],['--c-fail-e','추산 미확보 (동별 합계)']]
   };
   const NOTE = {
     live: '세대 색은 자체 계산 결과(2분 단위)입니다. 그림자는 화면용 실시간 그림자라 세대 판정과 조금 다를 수 있습니다.',
     calc: '협의회 자체 계산(참고용) — 옥탑·조경·정밀 지형 미반영. 분석점은 거실면 중앙 1곳입니다.',
     rep:  '2021.8 단지 내 일조분석보고서 값입니다. 라인 배정이 추정인 동이 많고, 212동 18층처럼 보고서에 없는 세대는 회색입니다.',
-    g23:  '그라몽 2023.05 일조장해보고서(사후환경영향조사) 값(동지)입니다. 세대별 표는 206동·209동만 실려 있어 나머지 동은 회색이며, 동별 확보 세대 수는 아래 「동별 일조 확보율」 표에 있습니다.'
+    g23:  '그라몽 2023.05 일조장해보고서(사후환경영향조사) 값(동지)입니다. 세대별 표는 206·209동만 있어 진한 색으로, 나머지 동은 보고서 동별 확보 세대 수에 맞춰 추산해 연한 색으로 칠했습니다. 추산은 동마다 2021.8 보고서(설계가 거의 같은 동) 또는 협의회 계산 순위로 위에서부터 그 수만큼 확보로 정한 것이라, 동별 세대 수는 보고서와 같지만 어느 세대인지는 추정입니다.'
   };
   const MODE_NAME = {live:'실시간 햇빛', calc:'협의회 계산', rep:'보고서(2021.8) 확보 여부', g23:'그라몽(2023.05) 확보 여부'};
   function setMode(m){
@@ -627,8 +641,9 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     const dj = judge({tot:r[1], con:r[2]});
     const calc = dj ? '<span class="chip ok">동지 '+CRIT_SHORT[crit]+' 확보</span>' : '<span class="chip warn">동지 '+CRIT_SHORT[crit]+' 미달</span>';
     const rep = r[7] < 0 ? '<span class="chip">보고서 값 없음</span>' : (r[7] ? '<span class="chip ok">2021.8 확보</span>' : '<span class="chip warn">2021.8 미확보</span>');
-    const g23 = r.length > 13 ? (r[15] ? '<span class="chip ok">그라몽 확보</span>' : '<span class="chip warn">그라몽 미확보</span>') : '';
-    const r23 = r.length > 13 ? '<dt>그라몽 2023.05</dt><dd>총 '+fmt(r[13])+' / 연속 '+fmt(r[14])+(r[15]?' 확보':' 미확보')+'</dd>' : '';
+    const ge = G23E.get(u);
+    const g23 = r.length > 13 ? (r[15] ? '<span class="chip ok">그라몽 확보</span>' : '<span class="chip warn">그라몽 미확보</span>') : (ge ? (ge.ok ? '<span class="chip ok">그라몽 추산 확보</span>' : '<span class="chip warn">그라몽 추산 미확보</span>') : '');
+    const r23 = r.length > 13 ? '<dt>그라몽 2023.05</dt><dd>총 '+fmt(r[13])+' / 연속 '+fmt(r[14])+(r[15]?' 확보':' 미확보')+'</dd>' : (ge ? '<dt>그라몽 2023.05</dt><dd>추산 '+(ge.ok?'확보':'미확보')+' — 이 동 확보 '+ge.N+'/'+ge.n+'세대를 '+ge.by+' 순위로 배정</dd>' : '');
     const fbEl = (u.f===1 ? d.b : d.b + d.ff + (u.f-2)*2.83);
     unitEl.innerHTML =
       '<div class="no">'+u.dong+'동 '+ho+'호<small>'+w.l+'라인 · '+u.f+'층 · '+w.t+' · 거실 '+(w.or||'')+'향 ('+Math.round(w.az)+'°)</small></div>'+
@@ -843,7 +858,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     document.getElementById('isoSub').textContent = w.l+'라인 · '+u.f+'층 · '+w.t+' · 거실 '+(w.or || DIR_KO[Math.round(w.az/45)%8])+'향';
     isoCalcUpd(u);
     document.getElementById('isoRep').textContent = r[7] < 0 ? '값 없음' : '총 '+fmt(r[5])+' · 연속 '+fmt(r[6])+(r[7] ? ' · 확보' : ' · 미확보');
-    document.getElementById('isoG23').textContent = r.length > 13 ? '총 '+fmt(r[13])+' · 연속 '+fmt(r[14])+(r[15] ? ' · 확보' : ' · 미확보') : '세대별 값 없음';
+    const ge = G23E.get(u); document.getElementById('isoG23').textContent = r.length > 13 ? '총 '+fmt(r[13])+' · 연속 '+fmt(r[14])+(r[15] ? ' · 확보' : ' · 미확보') : (ge ? '추산 '+(ge.ok ? '확보' : '미확보')+' (동별 합계)' : '값 없음');
     isoEl.hidden = false; const fr = isoView(); hudM.textContent = ISO_HUD; syncIsoPlay();
     // camera: centred on the unit, far enough to see the whole dong, in front of the living-room face
     const di = dongInfo[u.dong], up = di.top - I.c.y, dn = I.c.y - u.d.b;
