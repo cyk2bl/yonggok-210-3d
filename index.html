@@ -78,6 +78,16 @@ dt{color:var(--muted)} dd{margin:0;font-variant-numeric:tabular-nums;text-align:
 .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .btns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .btns.dongs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.btns.months{grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:10px}
+.btns.months button{padding-left:0;padding-right:0}
+.btns.crit{grid-template-columns:1fr}
+table.mt{min-width:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.mt th,table.mt td{padding:3px 6px}
+table.mt tr.cur td{background:var(--accent-soft);font-weight:700}
+.ok-t{color:var(--ok);font-weight:600}.no-t{color:var(--warn);font-weight:600}
+table.mon td.n,table.mon th.n{text-align:right}
+table.mon th.cur,table.mon td.cur{background:var(--accent-soft)}
+.cite{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 0}
 button{font:inherit;font-size:13px;font-weight:600;padding:7px 6px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-width:0}
 button:hover{border-color:var(--accent)}
 button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -157,6 +167,7 @@ td.k{white-space:nowrap;font-weight:600}
       <span class="fact">동지 08:00–16:00</span>
       <span class="fact">북위 36.80° 동경 127.15°</span>
       <span class="fact">확보 = 연속 2시간(09–15시) 또는 총 4시간</span>
+      <span class="fact">월별 일조 = 각 월 21일(12월은 동지 22일)</span>
     </div>
   </header>
 
@@ -193,9 +204,11 @@ td.k{white-space:nowrap;font-weight:600}
         <p class="note" id="findMsg" role="status">찾은 세대 한 층을 강조하고 단지 나머지는 흐리게 보여 줍니다. 그림자는 그대로입니다.</p>
       </div>
       <div class="card">
-        <h2>동지(12.22) 시각</h2>
+        <h2 id="dateTitle">날짜·시각 — 동지(12.22)</h2>
+        <div class="btns months" id="months" aria-label="월 선택 (각 월 21일, 12월은 동지 22일)"></div>
         <div class="row"><span class="time" id="tval">12:00</span><span class="time" id="sunv">–</span></div>
-        <input type="range" id="t" min="480" max="958" step="2" value="720" aria-label="동지 시각 (08시–16시)">
+        <input type="range" id="t" min="480" max="958" step="2" value="720" aria-label="시각 (08시–16시)">
+        <p class="note" id="monthNote" style="margin-top:6px">월 버튼을 누르면 그날의 해 위치·그림자·세대 일조로 바뀝니다.</p>
         <div class="btns two">
           <button type="button" id="play" aria-pressed="false">▶ 재생</button>
           <button type="button" id="shadowBtn" aria-pressed="true">그림자 켬</button>
@@ -209,6 +222,15 @@ td.k{white-space:nowrap;font-weight:600}
           <button type="button" data-m="rep" aria-pressed="false">보고서 2021.8</button>
         </div>
         <p class="note" id="modeNote"></p>
+      </div>
+      <div class="card">
+        <h2>판단 기준 — 판례</h2>
+        <div class="btns crit" id="crits">
+          <button type="button" data-c="law" aria-pressed="true">판례 기준: 연속 2시간 또는 총 4시간</button>
+          <button type="button" data-c="con" aria-pressed="false">연속 2시간만 (09–15시)</button>
+          <button type="button" data-c="tot" aria-pressed="false">총 4시간만 (08–16시)</button>
+        </div>
+        <p class="cite">대법원 2004. 9. 13. 선고 2003다64602 판결 — 동지 기준 09~15시 중 연속 2시간 이상 <b>또는</b> 08~16시 중 합계 4시간 이상 일조가 확보되면 일응 수인한도를 넘지 않는 것으로 본 원심 판단을 수긍. 판례 기준은 <b>동지</b> 기준이며, 다른 달 값은 참고용입니다.</p>
       </div>
       <div class="card" aria-live="polite">
         <h2>선택 세대</h2>
@@ -235,6 +257,12 @@ td.k{white-space:nowrap;font-weight:600}
       </table>
     </div>
     <p class="note" style="margin-top:8px">자체 계산: 협의회 자체 계산(참고용) — 옥탑·조경·정밀 지형 미반영. “창 위치 따라 최대”는 거실면 중앙과 양쪽 1/3 지점 세 곳 중 한 곳이라도 기준을 넘으면 확보로 센 상한값입니다. 201·212·214동은 2021.8 보고서 세대수(90·80·63)가 2022.05 도면(89·82·62)과 다릅니다.</p>
+  </section>
+
+  <section>
+    <h2 class="sec" id="monTitle">월별 일조 확보율 — 판례 기준</h2>
+    <div class="tbl"><table class="mon"><thead id="monHead"></thead><tbody id="monBody"><tr><td>월별 자료를 불러오는 중…</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:8px">각 월 21일(12월은 동지 22일) 08~16시, 2분 간격 자체 계산입니다. 분석점·가림 요소는 동지 계산과 같습니다(거실면 중앙 바닥+1.2m, 옥탑·조경·정밀 지형 미반영). 여름에 ‘총 4시간’ 확보율이 봄·가을보다 낮은 것은, 아침·오후의 해가 동·서쪽 가까이(정동보다 북쪽)에 있어 남향 계열 거실면의 뒤쪽이 되거나 옆 날개·옆 동에 가리는 시간이 늘기 때문입니다. 판례 기준은 동지 기준이므로 다른 달은 참고값입니다.</p>
   </section>
 
   <section>
@@ -458,8 +486,12 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   const SC = [72, 52, 78]; sun.target.position.set(SC[0], SC[1], SC[2]);
   const sunC = new THREE.Vector3(SC[0], SC[1], SC[2]);   // shadow-map centre (site centre)
   const LAT = 36.80, LON = 127.15;
+  // 월별 날짜: 각 월 21일, 12월은 동지(22일). month = 0..11, 기본 12월(동지)
+  const MDATES = [[0,21],[1,21],[2,21],[3,21],[4,21],[5,21],[6,21],[7,21],[8,21],[9,21],[10,21],[11,22]];
+  let month = 11;
+  const dateLbl = (mi = month) => mi === 11 ? '동지 12.22' : (mi+1)+'.21';
   function sunPos(minKST){
-    const t = Date.UTC(2026,11,22,0,0,0) + (minKST - 540)*60000;
+    const t = Date.UTC(2026,MDATES[month][0],MDATES[month][1],0,0,0) + (minKST - 540)*60000;
     const d = t/86400000 + 2440587.5 - 2451545.0, rad=Math.PI/180;
     const g = (357.529 + 0.98560028*d)*rad, q = 280.459 + 0.98564736*d;
     const L = (q + 1.915*Math.sin(g) + 0.020*Math.sin(2*g))*rad, e = (23.439 - 0.00000036*d)*rad;
@@ -476,10 +508,19 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   function readCols(){ ['--c-ok','--c-near','--c-fail','--c-zero','--c-none','--c-lit','--c-dark'].forEach(k=>{ const c = lin(css(k)); COL[k] = [c.r,c.g,c.b]; }); }
   let mode = 'live', minute = 720;
   const hm = m => Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+  // ---------- 월별 일조 + 판단 기준(판례)
+  let crit = 'law', monthsReady = false; const MTL = [], MST = [];
+  const CRIT_NAME = {law:'판례 기준(연속 2시간 또는 총 4시간)', con:'연속 2시간(09–15시)', tot:'총 4시간(08–16시)'};
+  const CRIT_SHORT = {law:'판례 기준', con:'연속 2시간', tot:'총 4시간'};
+  function statOf(bits){ let tot=0, con=0, run=0; for (let k=0;k<240;k++){ if (bits[k]) tot+=2; if (k>=30 && k<210){ run = bits[k] ? run+2 : 0; if (run>con) con=run; } } return {tot, con}; }
+  function curBits(u, mi = month){ return (mi === 11 || !monthsReady) ? TL[u.idx] : MTL[mi][u.idx]; }
+  function curStat(u, mi = month){ if (mi === 11) return {tot:u.row[1], con:u.row[2]}; return monthsReady ? MST[mi][u.idx] : null; }
+  function judge(s, c = crit){ return c==='con' ? s.con>=120 : c==='tot' ? s.tot>=240 : (s.con>=120 || s.tot>=240); }
+  function nearJ(s, c = crit){ return c==='con' ? s.con>=90 : c==='tot' ? s.tot>=180 : (s.con>=90 || s.tot>=180); }
   function unitColor(u){
     const r = u.row;
-    if (mode === 'live'){ const k = Math.max(0, Math.min(239, Math.floor((minute-480)/2))); return TL[u.idx][k] ? COL['--c-lit'] : COL['--c-dark']; }
-    if (mode === 'calc'){ const tot=r[1], con=r[2]; if (r[3]) return COL['--c-ok']; if (tot===0) return COL['--c-zero']; if (con>=90 || tot>=180) return COL['--c-near']; return COL['--c-fail']; }
+    if (mode === 'live'){ const k = Math.max(0, Math.min(239, Math.floor((minute-480)/2))); return curBits(u)[k] ? COL['--c-lit'] : COL['--c-dark']; }
+    if (mode === 'calc'){ const s = curStat(u); if (!s) return COL['--c-none']; if (judge(s)) return COL['--c-ok']; if (s.tot===0) return COL['--c-zero']; if (nearJ(s)) return COL['--c-near']; return COL['--c-fail']; }
     // report 2021.8 (only where line mapping is 확정/추정 and a value exists)
     if (r[7] < 0 || !(u.w.cf==='확정' || u.w.cf==='추정')) return COL['--c-none'];
     return r[7] ? COL['--c-ok'] : COL['--c-fail'];
@@ -510,7 +551,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     sun.intensity = p.alt > 0 ? 1.45*Math.min(1, 0.4 + p.alt/12) : 0;
     const hh = String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
     tval.textContent = hh; sunv.textContent = '방위 '+p.az.toFixed(0)+'° · 고도 '+p.alt.toFixed(1)+'°';
-    hudT.textContent = '동지 12.22 '+hh+' · 태양 방위 '+p.az.toFixed(0)+'° 고도 '+p.alt.toFixed(0)+'°';
+    hudT.textContent = dateLbl()+' '+hh+' · 태양 방위 '+p.az.toFixed(0)+'° 고도 '+p.alt.toFixed(0)+'°';
     const bin = Math.max(0, Math.min(239, Math.floor((minute-480)/2)));
     if (mode === 'live' && bin !== lastBin) paint(); lastBin = bin; dirty = true;
     if (iso.active) isoTick();
@@ -529,7 +570,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   const legend = document.getElementById('legend'), modeNote = document.getElementById('modeNote');
   const LEG = {
     live: [['--c-lit','이 시각 거실면에 해가 듦'],['--c-dark','해가 안 듦(가림 또는 해가 면 뒤쪽)'],['--amber','1403호']],
-    calc: [['--c-ok','기준 충족'],['--c-near','근접(연속 1.5시간·총 3시간 이상)'],['--c-fail','미달'],['--c-zero','0분']],
+    calc: [['--c-ok','기준 충족'],['--c-near','근접(연속 1.5시간·총 3시간 이상)'],['--c-fail','미달'],['--c-zero','0분']],   // setCrit()가 근접 문구를 바꿈
     rep:  [['--c-ok','보고서 확보'],['--c-fail','보고서 미확보'],['--c-none','보고서 값 없음·라인 미배정']]
   };
   const NOTE = {
@@ -539,7 +580,9 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   };
   const MODE_NAME = {live:'실시간 햇빛', calc:'누적 일조 (자체 계산)', rep:'보고서(2021.8) 확보 여부'};
   function setMode(m){
-    mode = m; document.querySelectorAll('#modes button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.m===m)));
+    mode = m; MODE_NAME.calc = '누적 일조 (자체 계산 · '+dateLbl()+' · '+CRIT_SHORT[crit]+')';
+    NOTE.calc = '협의회 자체 계산(참고용) — '+dateLbl()+' 08~16시, '+CRIT_NAME[crit]+'. 옥탑·조경·정밀 지형 미반영, 분석점은 거실면 중앙 1곳.'+(month!==11 ? ' 판례 기준은 동지 기준이라 이 달 값은 참고용입니다.' : '');
+    NOTE.rep = '2021.8 단지 내 일조분석보고서 값(동지)입니다. 라인 배정이 추정인 동이 많고, 212동 18층처럼 보고서에 없는 세대는 회색입니다.'+(month!==11 ? ' 보고서는 동지 값만 있어 월을 바꿔도 같습니다.' : ''); document.querySelectorAll('#modes button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.m===m)));
     legend.innerHTML = LEG[m].map(([k,t])=> '<span><i style="background:var('+k+')"></i>'+t+'</span>').join('');
     modeNote.textContent = NOTE[m]; hudM.textContent = iso.active ? ISO_HUD : MODE_NAME[m] + (m==='live' ? ' · 밝음 = 해 듦, 어두움 = 그늘' : '');
     paint();
@@ -568,7 +611,8 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   function showUnit(u){
     const r = u.row, w = u.w, d = u.d, ho = u.f*100 + w.l;
     const conf = w.cf==='확정' ? '<span class="chip acc">라인 확정</span>' : (w.cf==='추정' ? '<span class="chip est">라인 추정</span>' : '<span class="chip warn">라인 미확인</span>');
-    const calc = r[3] ? '<span class="chip ok">자체 계산 확보</span>' : '<span class="chip warn">자체 계산 미달</span>';
+    const dj = judge({tot:r[1], con:r[2]});
+    const calc = dj ? '<span class="chip ok">동지 '+CRIT_SHORT[crit]+' 확보</span>' : '<span class="chip warn">동지 '+CRIT_SHORT[crit]+' 미달</span>';
     const rep = r[7] < 0 ? '<span class="chip">보고서 값 없음</span>' : (r[7] ? '<span class="chip ok">2021.8 확보</span>' : '<span class="chip warn">2021.8 미확보</span>');
     const r23 = r.length > 13 ? '<dt>2023.5 보고서</dt><dd>총 '+fmt(r[13])+' / 연속 '+fmt(r[14])+(r[15]?' 확보':' 미확보')+'</dd>' : '';
     const fbEl = (u.f===1 ? d.b : d.b + d.ff + (u.f-2)*2.83);
@@ -578,12 +622,24 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
       '<dl>'+
       '<dt>바닥 표고</dt><dd>EL +'+fbEl.toFixed(2)+'</dd>'+
       '<dt>동지 일조 (자체 계산)</dt><dd>총 '+hm(r[1])+' / 연속 '+hm(r[2])+'</dd>'+
+      (month !== 11 && curStat(u) ? '<dt>'+dateLbl()+' 일조</dt><dd>총 '+hm(curStat(u).tot)+' / 연속 '+hm(curStat(u).con)+'</dd>' : '')+
       '<dt>창 위치 따라 (±1/3)</dt><dd>총 '+hm(r[8])+'–'+hm(r[9])+' / 연속 '+hm(r[10])+'–'+hm(r[11])+'</dd>'+
       '<dt>2021.8 보고서</dt><dd>'+(r[7]<0 ? '–' : '총 '+fmt(r[5])+' / 연속 '+fmt(r[6]))+'</dd>'+ r23 +
-      '</dl>'+
+      '</dl>'+ monthTable(u) +
       '<p class="note">연속은 09–15시 안의 최장 연속, 총은 08–16시 합계입니다. 자체 계산은 거실면 중앙 바닥+1.2m 한 점 기준이며 옥탑·조경·정밀 지형은 반영하지 않았습니다.'+
       (w.cf!=='확정' ? ' 이 라인의 호 번호는 동→서 순서 규칙으로 정한 추정입니다.' : '')+'</p>'+
       '<button type="button" class="isoBtn" data-iso="1"'+(iso.active && iso.unit===u ? ' hidden' : '')+'>이 세대 포커스</button>';
+  }
+  function monthTable(u){
+    if (!monthsReady) return '<p class="note">월별 일조를 불러오는 중…</p>';
+    let h = '<table class="mt" aria-label="월별 일조 ('+CRIT_NAME[crit]+')"><thead><tr><th>월</th><th>총</th><th>연속</th><th>'+CRIT_SHORT[crit]+'</th></tr></thead><tbody>';
+    for (let mi=0; mi<12; mi++){ const s = curStat(u, mi), ok = judge(s);
+      h += '<tr'+(mi===month?' class="cur"':'')+'><td>'+(mi===11?'12월 (동지)':(mi+1)+'월')+'</td><td>'+hm(s.tot)+'</td><td>'+hm(s.con)+'</td><td class="'+(ok?'ok-t':'no-t')+'">'+(ok?'확보':'미달')+'</td></tr>'; }
+    return h + '</tbody></table>';
+  }
+  function isoCalcUpd(u){
+    const s = curStat(u) || {tot:u.row[1], con:u.row[2]};
+    document.getElementById('isoCalc').textContent = dateLbl()+' 총 '+hm(s.tot)+' · 연속 '+hm(s.con)+(judge(s) ? ' · 확보' : ' · 미달');
   }
   function select(u){
     selected = u; paint(); if (!u) return; showUnit(u);
@@ -722,7 +778,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   }
   function isoTick(){
     const u = iso.unit, I = iso.parts; if (!u || !I) return;
-    const bin = Math.max(0, Math.min(239, Math.floor((minute-480)/2))), lit = !!TL[u.idx][bin] && sunAlt > 0;
+    const bin = Math.max(0, Math.min(239, Math.floor((minute-480)/2))), lit = !!curBits(u)[bin] && sunAlt > 0;
     I.apM.color.copy(lin(lit ? '#F2A900' : '#4A5160'));
     isoNow.className = 'now' + (lit ? ' lit' : ''); isoNow.innerHTML = '<i></i>' + (lit ? '해 듦' : (sunAlt > 0 ? '그늘' : '해 없음'));
     isoT.value = Math.min(958, Math.round(minute/2)*2); isoTime.textContent = tval.textContent;
@@ -771,7 +827,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     const r = u.row, w = u.w;
     document.getElementById('isoName').textContent = u.dong+'동 '+u.ho+'호';
     document.getElementById('isoSub').textContent = w.l+'라인 · '+u.f+'층 · '+w.t+' · 거실 '+(w.or || DIR_KO[Math.round(w.az/45)%8])+'향';
-    document.getElementById('isoCalc').textContent = '총 '+hm(r[1])+' · 연속 '+hm(r[2])+(r[3] ? ' · 확보' : ' · 미달');
+    isoCalcUpd(u);
     document.getElementById('isoRep').textContent = r[7] < 0 ? '값 없음' : '총 '+fmt(r[5])+' · 연속 '+fmt(r[6])+(r[7] ? ' · 확보' : ' · 미확보');
     isoEl.hidden = false; const fr = isoView(); hudM.textContent = ISO_HUD; syncIsoPlay();
     // camera: centred on the unit, far enough to see the whole dong, in front of the living-room face
@@ -858,6 +914,65 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     rows.push('<tr class="sum"><td class="k">계</td><td></td><td class="n">'+n+'</td><td class="n">'+ok+' · '+(100*ok/n).toFixed(1)+'%</td><td class="n">'+(100*oka/n).toFixed(1)+'%</td><td class="n">'+r21+'/1284 · '+(100*r21/1284).toFixed(1)+'%</td><td class="n">'+r23+'/'+n23+' · '+(100*r23/n23).toFixed(1)+'%</td></tr>');
     document.getElementById('sumBody').innerHTML = rows.join('');
   }
+
+  // ---------- 월 선택 · 판단 기준 · 월별 확보율 표
+  const monthsEl = document.getElementById('months'), critsEl = document.getElementById('crits');
+  const dateTitle = document.getElementById('dateTitle'), monthNote = document.getElementById('monthNote');
+  monthsEl.innerHTML = MDATES.map((d,i)=> '<button type="button" data-mo="'+i+'" aria-pressed="'+(i===11)+'"'+(i===11?'':' disabled')+' title="'+(i===11?'동지 12월 22일':(i+1)+'월 21일')+'">'+(i+1)+'월</button>').join('');
+  function refreshAll(){
+    if (selected) showUnit(selected);
+    if (iso.active && iso.unit) isoCalcUpd(iso.unit);
+    setMode(mode); renderMonthly();
+  }
+  function setMonth(mi){
+    if (mi !== 11 && !monthsReady) return;
+    month = mi;
+    monthsEl.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(+b.dataset.mo === mi)));
+    dateTitle.textContent = '날짜·시각 — '+(mi===11 ? '동지(12.22)' : (mi+1)+'월 21일');
+    monthNote.textContent = mi===11 ? '판례 기준 날짜(동지)입니다.' : (mi+1)+'월 21일의 해 위치·그림자·세대 일조입니다. 판례 기준은 동지 기준이라 참고용입니다.';
+    lastBin = -1; setMinute(minute); refreshAll();
+    window.dispatchEvent(new CustomEvent('site-month', {detail:{month:mi, date:MDATES[mi]}}));
+  }
+  function setCrit(c){
+    crit = c; critsEl.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+    LEG.calc[1][1] = c==='con' ? '근접(연속 1.5시간 이상)' : c==='tot' ? '근접(총 3시간 이상)' : '근접(연속 1.5시간·총 3시간 이상)';
+    refreshAll();
+  }
+  monthsEl.addEventListener('click', e=>{ const b = e.target.closest('button'); if (b && !b.disabled) setMonth(+b.dataset.mo); });
+  critsEl.addEventListener('click', e=>{ const b = e.target.closest('button'); if (b) setCrit(b.dataset.c); });
+  function renderMonthly(){
+    const head = document.getElementById('monHead'), body = document.getElementById('monBody');
+    document.getElementById('monTitle').textContent = '월별 일조 확보율 — '+CRIT_NAME[crit];
+    if (!monthsReady){ return; }
+    head.innerHTML = '<tr><th>동</th><th class="n">세대</th>'+MDATES.map((d,i)=> '<th class="n'+(i===month?' cur':'')+'">'+(i+1)+'월'+(i===11?'<br>(동지)':'')+'</th>').join('')+'</tr>';
+    const by = {}; UNITS.forEach(u=>{ (by[u.dong] = by[u.dong] || []).push(u); });
+    const tot = new Array(12).fill(0);
+    const rows = Object.keys(by).map(dk=>{
+      const us = by[dk];
+      return '<tr><td class="k">'+dk+'동</td><td class="n">'+us.length+'</td>'+MDATES.map((d,i)=>{ const k = us.filter(u=> judge(curStat(u,i))).length; tot[i]+=k; return '<td class="n'+(i===month?' cur':'')+'">'+(100*k/us.length).toFixed(0)+'%</td>'; }).join('')+'</tr>';
+    });
+    rows.push('<tr class="sum"><td class="k">계</td><td class="n">'+UNITS.length+'</td>'+tot.map((k,i)=> '<td class="n'+(i===month?' cur':'')+'">'+(100*k/UNITS.length).toFixed(1)+'%<br><small>'+k+'세대</small></td>').join('')+'</tr>');
+    body.innerHTML = rows.join('');
+  }
+  // 월별 비트(sun_months.json): 08–16시 2분 간격 240칸 × 12달, 세대 순서 = D 순서(키로 다시 맞춤)
+  fetch('sun_months.json').then(r=> r.ok ? r.json() : Promise.reject(r.status)).then(J=>{
+    const pos = {}; J.keys.forEach((k,i)=> pos[k] = i);
+    for (let mi=0; mi<12; mi++){ MTL[mi] = []; MST[mi] = []; }
+    let bad = 0;
+    UNITS.forEach(u=>{
+      const i = pos[u.dong+'-'+u.ho]; const str = i === undefined ? null : J.u[i];
+      for (let mi=0; mi<12; mi++){
+        const bits = str ? hexBits(str.substr(mi*60, 60)) : new Uint8Array(240);
+        MTL[mi][u.idx] = bits; MST[mi][u.idx] = statOf(bits);
+      }
+      if (!str) bad++;
+    });
+    monthsReady = true;
+    monthsEl.querySelectorAll('button').forEach(b=> b.disabled = false);
+    if (bad) console.warn('sun_months: 세대 '+bad+'개 값 없음');
+    refreshAll();
+    if (/[?&]month=(\d+)/.test(location.search)){ const m = +RegExp.$1; if (m>=1 && m<=12) setMonth(m-1); }
+  }).catch(e=>{ document.getElementById('monBody').innerHTML = '<tr><td>월별 자료(sun_months.json)를 불러오지 못했습니다.</td></tr>'; monthNote.textContent = '월별 자료를 불러오지 못해 동지만 볼 수 있습니다.'; console.warn('sun_months', e); });
 
   // ---------- theme
   function applyTheme(){ scene.background = new THREE.Color(css('--scene-bg')); readCols(); paint(); }
