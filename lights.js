@@ -1,27 +1,32 @@
-/* 2BL 옥상 경관조명 야간 보기 — lights.js (4팀장)
- * 근거: lights_evidence.md (점등식 2026.10.31 드론사진 KakaoTalk_20261101_101529912*, 20261007 사실관계 PT초안).
- * 옥상 캐노피(퍼걸러) 안쪽 3000K LED 라인 — 8개동(201·202·205·207·208·210·212·214).
- * 캐노피의 날개 위치·크기는 사진 판독과 동별 기구 수(1m 기구 × n개 ≈ 둘레)로 정한 추정값.
- * Needs global THREE (r128) and window.SITE = {THREE, scene, camera, renderer, controls, model, groups, requestRender, isolate}.
+/* 2BL 옥상 경관조명 야간 보기 — lights.js
+ * 근거: 「천안일봉근린공원(공동주택)2BL 야간 경관조명 추가변경계획」(2026.03, 천안시 최종승인본)
+ *   - EX1 캐노피 투사: LED 24W 선형(L1000, 30°, 3000K, 디밍), 옥상 구조물 캐노피 안쪽 3~5m, 8개동 234개
+ *   - 휘도 평균 13.7 / 최소 1.1 / 최대 26.5 cd/㎡, RGB 연출 없음(전 동 3000K), 동절기 18:00~23:00
+ *   - 위치도(빨간 막대): 201·202·205·207·208·210·212·214동, 각 동의 한 날개 끝(옥탑)
+ * 캐노피 날개·방향·길이·폭은 승인본 위치도를 모형에 맞춰(동 중심 14개로 정합) 잰 값입니다.
+ * 위치 오차는 대부분 1~4m, 201·202동은 약 9~11m까지 날 수 있습니다. 날개보다 크면 날개 크기로 줄입니다.
+ * 밤 장면에는 세대 창 불빛(무작위)도 함께 켭니다.
+ * Needs global THREE (r128) and window.SITE = {THREE, scene, camera, renderer, controls, model, data, groups, requestRender}.
  */
 (function () {
   'use strict';
 
-  // ---- evidence table (see lights_evidence.md). wing = index into dongs[k].wings, n = 승인안 기구 수
+  // ---- wing = index into MODEL.dongs[k].wings (승인본 위치도 대조), n = 승인안 기구 수(합계 234)
+  // L = 위치도 빨간 막대 길이(m), W = 두 막대 간격(m), ax = 막대 방향(x,z) — 위치도 축척 약 0.69m/px로 잰 값(오차 ±1m 안팎)
   var CANOPY = {
-    '201': { wing: 2, n: 31, conf: '확정', place: '규칙 추정' },
-    '202': { wing: 2, n: 30, conf: '확정', place: '규칙 추정' },
-    '205': { wing: 0, n: 32, conf: '추정', place: '규칙 추정' },
-    '207': { wing: 2, n: 28, conf: '추정', place: '규칙 추정' },
-    '208': { wing: 2, n: 34, conf: '확정', place: '사진 대조' },
-    '210': { wing: 0, n: 25, conf: '확정', place: '사진 대조' },
-    '212': { wing: 2, n: 30, conf: '확정', place: '사진 대조' },
-    '214': { wing: 0, n: 24, conf: '확정', place: '사진 대조' }
+    '201': { wing: 1, n: 31, L: 14.5, W: 7.9, ax: [0.725, 0.689], conf: '확정', place: '승인 위치도 대조' },
+    '202': { wing: 0, n: 30, L: 10.6, W: 6.4, ax: [-0.733, 0.681], conf: '확정', place: '승인 위치도 대조' },
+    '205': { wing: 0, n: 32, L: 13.0, W: 8.8, ax: [-0.721, 0.693], conf: '확정', place: '승인 위치도 대조' },
+    '207': { wing: 0, n: 28, L: 11.6, W: 6.9, ax: [-0.732, 0.681], conf: '확정', place: '승인 위치도 대조' },
+    '208': { wing: 3, n: 34, L: 12.6, W: 6.8, ax: [0.708, 0.706], conf: '확정', place: '승인 위치도 대조' },
+    '210': { wing: 2, n: 25, L: 13.1, W: 6.3, ax: [0.746, 0.666], conf: '확정', place: '승인 위치도 대조' },
+    '212': { wing: 3, n: 30, L: 13.5, W: 6.6, ax: [0.731, 0.683], conf: '확정', place: '승인 위치도 대조' },
+    '214': { wing: 1, n: 24, L: 12.0, W: 6.9, ax: [-0.709, 0.705], conf: '확정', place: '승인 위치도 대조' }
   };
   var WARM = 0xFFB46B;      // ~3000K
-  var STRIP = 0xFFD9A8;     // LED line core
-  var NIGHT_BG = 0x0A0F1C;
-  var CANOPY_H = 4.4;       // m above roof (추정)
+  var STRIP = 0xFFF4E0;     // LED line core (안티그래비티 제안)
+  var NIGHT_BG = 0x0B111C;   // 안티그래비티 제안(천정 #05080E ~ 지평 #121824)의 중간
+  var CANOPY_H = 4.4;       // m above roof (승인본: 캐노피 3~5m)
 
   function start(S) {
     if (!S || !S.scene || S.__lights) return;
@@ -38,8 +43,8 @@
       return ents.map(function (e) {
         var k = e[0], d = e[1];
         if (d.wings) return { k: k, base: +d.base_el, ff: +d.first_floor_m, typ: +(d.typ_floor_m || 2.83), c: d.center_xz,
-          wings: d.wings.map(function (w) { return { poly: w.poly, top: +(w.top_floor || w.top) }; }) };
-        return { k: k, base: +d.b, ff: +d.ff, typ: 2.83, c: d.c, wings: (d.w || []).map(function (w) { return { poly: pairs(w.p), top: +w.top }; }) };
+          wings: d.wings.map(function (w) { return { poly: w.poly, top: +(w.top_floor || w.top), low: +(w.lowest_unit_floor || 2) }; }) };
+        return { k: k, base: +d.b, ff: +d.ff, typ: 2.83, c: d.c, wings: (d.w || []).map(function (w) { return { poly: pairs(w.p), top: +w.top, low: +(w.low || 2) }; }) };
       });
     }
 
@@ -76,7 +81,7 @@
       strip: new T.MeshBasicMaterial({ color: STRIP }),
       wash: new T.MeshBasicMaterial({ map: washTex, color: WARM, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }),
       louver: new T.MeshBasicMaterial({ map: louverTex, color: WARM, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide }),
-      glow: new T.SpriteMaterial({ map: glowTex, color: 0xFFA552, transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false })
+      glow: new T.SpriteMaterial({ map: glowTex, color: 0xFFB46B, transparent: true, opacity: 0.8, blending: T.AdditiveBlending, depthWrite: false })
     };
 
     // ---------- geometry helpers (oriented local frame: a along wing long axis, b across)
@@ -99,12 +104,13 @@
       g.computeVertexNormals(); return g;
     };
 
-    function axisOf(poly) {      // PCA long axis of a wing outline
+    function axisOf(poly, fixed) {      // PCA long axis of a wing outline (fixed = 위치도 막대 방향이 있으면 그것을 씀)
       var n = poly.length, mx = 0, mz = 0, i;
       for (i = 0; i < n; i++) { mx += poly[i][0] / n; mz += poly[i][1] / n; }
       var sxx = 0, szz = 0, sxz = 0;
       for (i = 0; i < n; i++) { var dx = poly[i][0] - mx, dz = poly[i][1] - mz; sxx += dx * dx; szz += dz * dz; sxz += dx * dz; }
       var ang = 0.5 * Math.atan2(2 * sxz, sxx - szz), ux = Math.cos(ang), uz = Math.sin(ang);
+      if (fixed) { var fl = Math.hypot(fixed[0], fixed[1]) || 1; ux = fixed[0] / fl; uz = fixed[1] / fl; }
       var amin = 1e9, amax = -1e9, bmin = 1e9, bmax = -1e9;
       for (i = 0; i < n; i++) {
         var px = poly[i][0] - mx, pz = poly[i][1] - mz, a = px * ux + pz * uz, b = -px * uz + pz * ux;
@@ -114,15 +120,24 @@
       var ac = (amin + amax) / 2, bc = (bmin + bmax) / 2;
       return { cx: mx + ux * ac - uz * bc, cz: mz + uz * ac + ux * bc, ux: ux, uz: uz, L: amax - amin, W: bmax - bmin };
     }
+    function dongCenter(d) {
+      if (d.c && d.c.length >= 2) return d.c;
+      var x = 0, z = 0, n = 0;
+      d.wings.forEach(function (w) { w.poly.forEach(function (p) { x += p[0]; z += p[1]; n++; }); });
+      return n ? [x / n, z / n] : [0, 0];
+    }
 
-    // ---------- build one canopy
+    // ---------- build one canopy (승인 위치도: 날개 바깥 끝 옥탑 위)
     function buildCanopy(d, spec) {
       var w = d.wings[spec.wing] || d.wings[0]; if (!w || !w.poly || w.poly.length < 3) return null;
       var roof = d.base + d.ff + (w.top - 1) * d.typ + 0.25;
-      var ax = axisOf(w.poly);
-      var Wc = Math.max(4, ax.W - 0.8);
-      var Lc = Math.min(Math.max(5, spec.n / 2 - Wc), Math.max(5, ax.L - 1.2));   // inner perimeter ≈ n × 1m
-      var F = new Frame(ax.cx, ax.cz, ax.ux, ax.uz);
+      var ax = axisOf(w.poly, spec.ax);
+      var Wc = Math.min(spec.W || (ax.W - 0.8), Math.max(4, ax.W));
+      var Lc = Math.min(spec.L || spec.n / 2, Math.max(5, ax.L));   // 긴 변 두 줄 × 약 n/2 m, 날개보다 길면 날개 길이로
+      // 동 중심에서 먼 쪽 끝으로 밀어 둔다(승인 위치도의 빨간 막대가 날개 끝에 붙어 있음)
+      var dc = dongCenter(d), sgn = ((ax.cx - dc[0]) * ax.ux + (ax.cz - dc[1]) * ax.uz) >= 0 ? 1 : -1;
+      var shift = sgn * Math.max(0, ax.L / 2 - Lc / 2);
+      var F = new Frame(ax.cx + ax.ux * shift, ax.cz + ax.uz * shift, ax.ux, ax.uz);
       var a0 = -Lc / 2, a1 = Lc / 2, b0 = -Wc / 2, b1 = Wc / 2, y0 = roof, y1 = roof + CANOPY_H, t = 0.32;
       var bays = Lc > 8 ? 3 : 2, i;
 
@@ -138,7 +153,6 @@
 
       var st = new Buf(), e = 0.12, ys = y1 - 0.58;          // LED lines under the beams (inner side)
       st.box(F, a0 + t, a1 - t, b0 + t, b0 + t + e, ys - e, ys); st.box(F, a0 + t, a1 - t, b1 - t - e, b1 - t, ys - e, ys);
-      st.box(F, a0 + t, a0 + t + e, b0 + t, b1 - t, ys - e, ys); st.box(F, a1 - t - e, a1 - t, b0 + t, b1 - t, ys - e, ys);
 
       var wa = new Buf(), r = 0.05, yb = y0 + 0.15, yt = y1 - 0.5;   // inner wash planes, uv.v = 1 at top
       var ru = Lc / 1.1, rv = Wc / 1.1;
@@ -154,9 +168,9 @@
       m3.renderOrder = 2; m4.renderOrder = 2;
       [m1, m2, m3, m4].forEach(function (m) { m.castShadow = m === m1; m.receiveShadow = false; m.userData.nightLight = true; g.add(m); });
       var c = F.p(0, 0, y0 + CANOPY_H * 0.55);
-      var sp = new T.Sprite(M.glow); sp.position.set(c[0], c[1], c[2]); var s = (Lc + Wc) * 3.2; sp.scale.set(s, s, 1); sp.renderOrder = 3; g.add(sp);
-      var pl = new T.PointLight(WARM, 1.6, 34, 2); pl.position.set(c[0], y0 + CANOPY_H * 0.7, c[2]); pl.castShadow = false; g.add(pl);
-      g.userData.info = { dong: d.k, wing: spec.wing, roof: roof, Lc: Lc, Wc: Wc, center: [ax.cx, ax.cz], conf: spec.conf, place: spec.place };
+      var sp = new T.Sprite(M.glow); sp.position.set(c[0], c[1], c[2]); var s = (Lc + Wc) * 1.8; sp.scale.set(s, s, 1); sp.renderOrder = 3; g.add(sp);
+      var pl = new T.PointLight(WARM, 4.2, 10, 2); pl.position.set(c[0], y0 + CANOPY_H * 0.7, c[2]); pl.castShadow = false; g.add(pl);
+      g.userData.info = { dong: d.k, wing: spec.wing, n: spec.n, roof: roof, Lc: Lc, Wc: Wc, axis: [ax.ux, ax.uz], planL: spec.L, planW: spec.W, center: [F.cx, F.cz], conf: spec.conf, place: spec.place };
       return g;
     }
 
@@ -164,11 +178,63 @@
     var night = new T.Group(); night.name = 'night-landscape-lights';
     var moon = new T.DirectionalLight(0x9DB2FF, 0.13); moon.position.set(260, 220, -180); moon.castShadow = false;
     var mtar = new T.Object3D(); mtar.position.set(70, 60, 80); moon.target = mtar;
-    var hemi = new T.HemisphereLight(0x5F739C, 0x0B0B0F, 0.15);
+    var hemi = new T.HemisphereLight(0x2C384A, 0x0B0B0F, 0.2);
     night.add(moon, mtar, hemi);
     var canopies = {};
     var DL = dongs(S.model);
     DL.forEach(function (d) { var sp = CANOPY[d.k]; if (!sp) return; var g = buildCanopy(d, sp); if (g) { canopies[d.k] = g; night.add(g); } });
+
+    // ---------- 세대 창 불빛 (밤 20시 무렵 느낌, 고정 난수 — 실제 점등 세대와 무관)
+    var WIN = { ratio: 0.15, w: 1.7, h: 1.35, pitch: 3.4, colors: [[1.0, 0.69, 0.26], [1.0, 0.69, 0.26], [1.0, 0.78, 0.45], [1.0, 0.85, 0.62], [0.83, 0.91, 1.0]] };   // 웜 #FFB042 위주, 쿨 #D4E8FF 약 20%
+    var seed = 210;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    function inPoly(x, z, poly) {
+      var c = false;
+      for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        var xi = poly[i][0], zi = poly[i][1], xj = poly[j][0], zj = poly[j][1];
+        if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / (zj - zi) + xi)) c = !c;
+      }
+      return c;
+    }
+    function buildWindows() {
+      var pos = [], col = [];
+      DL.forEach(function (d) {
+        d.wings.forEach(function (w, wi) {
+          if (!w.poly || w.poly.length < 3) return;
+          var poly = w.poly, n = poly.length;
+          for (var i = 0; i < n; i++) {
+            var p = poly[i], q = poly[(i + 1) % n], ex = q[0] - p[0], ez = q[1] - p[1], len = Math.hypot(ex, ez);
+            if (len < 4) continue;
+            var ux = ex / len, uz = ez / len, nx = uz, nz = -ux;              // candidate outward normal
+            var mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2;
+            if (inPoly(mx + nx * 0.5, mz + nz * 0.5, poly)) { nx = -nx; nz = -nz; }
+            var cols = Math.floor((len - 0.8) / WIN.pitch); if (cols < 1) continue;
+            var off = (len - cols * WIN.pitch) / 2 + WIN.pitch / 2;
+            for (var c = 0; c < cols; c++) {
+              var a = off + c * WIN.pitch, cx = p[0] + ux * a + nx * 0.12, cz = p[1] + uz * a + nz * 0.12;
+              var hidden = false;                                            // 다른 날개 안쪽(맞붙은 면)은 건너뜀
+              for (var o = 0; o < d.wings.length && !hidden; o++) if (o !== wi && d.wings[o].poly && inPoly(cx + nx * 0.4, cz + nz * 0.4, d.wings[o].poly)) hidden = true;
+              if (hidden) continue;
+              for (var f = Math.max(1, w.low); f <= w.top; f++) {
+                if (rnd() > WIN.ratio) continue;
+                var y0 = (f === 1 ? d.base : d.base + d.ff + (f - 2) * d.typ) + 0.75, y1 = y0 + WIN.h, hw = WIN.w / 2;
+                var x0 = cx - ux * hw, z0 = cz - uz * hw, x1 = cx + ux * hw, z1 = cz + uz * hw;
+                pos.push(x0, y0, z0, x1, y0, z1, x1, y1, z1, x0, y0, z0, x1, y1, z1, x0, y1, z0);
+                var k = WIN.colors[Math.floor(rnd() * WIN.colors.length)], dim = 0.55 + rnd() * 0.45;
+                for (var v = 0; v < 6; v++) col.push(k[0] * dim, k[1] * dim, k[2] * dim);
+              }
+            }
+          }
+        });
+      });
+      var g = new T.BufferGeometry();
+      g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+      var m = new T.Mesh(g, M.win); m.name = 'night-windows'; m.userData.nightLight = true; m.renderOrder = 1;
+      return m;
+    }
+    M.win = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    var windows = buildWindows(); night.add(windows);
 
     // ---------- state save / restore
     var on = false, saved = null, nightBg = new T.Color(NIGHT_BG);
@@ -229,6 +295,8 @@
       Object.keys(M).forEach(function (k) { M[k].colorWrite = iso ? false : MAT_DEF[k].cw; M[k].depthWrite = iso ? false : MAT_DEF[k].dw; });
     }
     window.addEventListener('site-isolate', function (ev) { iso = isoKey(ev); applyIsolate(); render(); });
+    // 페이지의 세대 포커스(index.html 'site-focus' {active, dong})도 같은 방식으로 처리
+    window.addEventListener('site-focus', function (ev) { var dt = ev && ev.detail; iso = dt && dt.active && dt.dong ? String(dt.dong).replace(/\D/g, '') : null; applyIsolate(); render(); });
     iso = isoKey(null);
 
     // ---------- UI
@@ -250,10 +318,10 @@
     if (host !== document.body && getComputedStyle(host).position === 'static') host.style.position = 'relative';
     var wrap = document.createElement('div'); wrap.className = 'nlx';
     var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false');
-    btn.title = '점등식(2026.10.31) 사진 기준 옥상 경관조명 야간 보기';
+    btn.title = '2026.03 천안시 승인 경관조명 계획 기준 옥상 캐노피 조명 야간 보기';
     btn.innerHTML = '<i aria-hidden="true"></i>야간 경관조명';
     var cap = document.createElement('p'); cap.hidden = true; cap.setAttribute('aria-live', 'polite');
-    cap.textContent = '점등식(10.31) 드론사진 기준 8개동 · 3000K · 위치·크기 추정';
+    cap.textContent = '2026.03 승인본 기준 8개동 · 3000K · 캐노피 LED 234개 · 크기는 추정 · 창 불빛은 임의';
     wrap.appendChild(btn); wrap.appendChild(cap); host.appendChild(wrap);
     btn.addEventListener('click', function () { set(!on); });
 
