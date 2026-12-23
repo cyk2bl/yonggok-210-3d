@@ -58,7 +58,7 @@ h1{font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:0;font-weight:700;tex
 .hud .t{font-family:var(--mono);font-size:13px;font-weight:500;padding:4px 9px;border-radius:4px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);font-variant-numeric:tabular-nums;width:max-content;max-width:100%}
 .hud .m{font-size:11.5px;color:var(--muted);padding:2px 8px;border-radius:3px;background:color-mix(in srgb,var(--panel) 80%,transparent);width:max-content;max-width:100%}
 .hint{position:absolute;right:10px;bottom:10px;font-size:11px;color:var(--muted);padding:3px 7px;border-radius:3px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);pointer-events:none}
-.load{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted);background:var(--scene-bg);z-index:2}
 .load[hidden]{display:none}
 aside{display:grid;gap:12px;min-width:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:grid;gap:10px;min-width:0}
@@ -151,8 +151,31 @@ td.k{white-space:nowrap;font-weight:600}
 .iso .x:hover{filter:brightness(1.08)}
 .iso kbd{font:500 11px var(--mono);padding:0 5px;margin-left:6px;border-radius:3px;border:1px solid rgba(255,255,255,.55);opacity:.85}
 @media (hover:none){.iso kbd{display:none}}
-:root.isolating .hint{display:none}
-:root.isolating .sfade{bottom:var(--focus-panel-h,10px) !important}
+:root.isolating .hint,:root.isolating .hud,:root.isolating .compass,:root.isolating .labels,:root.isolating .tip,:root.isolating .goroom{display:none!important}
+.hud{gap:1px;width:max-content;max-width:calc(100% - 20px);padding:6px 11px;border-radius:8px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line)}.hud .t,.hud .m{background:none;border:0;padding:0;border-radius:0}.hud .t{font-family:inherit;font-weight:700;font-size:13.5px}.hud .m{font-size:12px;color:var(--ink)}.hud .m em{font-style:normal;color:var(--muted)}.hud .lg{display:none;flex-wrap:wrap;gap:1px 9px;margin-top:2px}:root.full .hud .lg{display:flex}.hud .lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.lbl.apt{opacity:.5}
+.compass{pointer-events:auto;cursor:pointer}.compass:focus-visible{outline:2px solid var(--accent);border-radius:50%}
+.goroom{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;min-height:46px;padding:8px 18px;border-radius:99px;background:var(--amber);border-color:var(--amber);color:#1a1200;font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.room{position:absolute;left:0;right:0;top:0;bottom:var(--focus-panel-h,120px);background:#dfe3e6;z-index:3}.room iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}.room p{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:20px;color:#3a4654}
+/* 거실 보기 아래 칸 */
+.iso{left:0;right:0;bottom:0;width:auto;border-radius:0;border-width:1px 0 0;box-shadow:none;background:var(--panel);z-index:4;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.iso .nm{display:block;line-height:1.3}.iso .nm b{display:block}.iso .x{grid-column:3;grid-row:1;width:auto;min-height:42px;padding:8px 14px}.iso .tr{grid-column:2;grid-row:1;grid-template-columns:auto auto minmax(0,1fr) auto}
+.iso select{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:4px 6px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.iso .tr button{min-height:40px;min-width:44px}
+.iso .trk{position:relative;height:40px}.iso .trk canvas{position:absolute;left:8px;right:8px;top:4px;width:calc(100% - 16px);height:8px;border-radius:4px}.iso .trk input{position:absolute;left:0;right:0;bottom:0;margin:0;height:26px}
+.iso .time{line-height:1.25;text-align:right;font-size:13.5px}.iso .time small{display:block;font-size:11px;color:var(--muted)}
+.iso .now{grid-column:1;grid-row:2;margin:0;font-weight:700;font-size:13.5px}.iso dl{grid-column:2/4;grid-row:2;display:flex;flex-wrap:wrap;gap:2px 20px;margin:0}.iso dl div{display:flex;gap:7px;align-items:baseline}.iso dt{white-space:nowrap}.iso dd{white-space:nowrap}
+.iso.bare{grid-template-columns:minmax(0,1fr);left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(620px,calc(100% - 24px));border:1px solid var(--line);border-radius:12px;padding:6px 12px;background:color-mix(in srgb,var(--panel) 90%,transparent)}
+.iso.bare>:not(.tr),.iso.bare canvas{display:none}.iso.bare .tr{grid-column:1}.iso.bare .trk input{bottom:7px}
+:root.is-night .hud{display:none}.btns.modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 전체 화면 */
+:root.full,:root.full body{overflow:hidden}:root.full .viewport{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;min-height:0;aspect-ratio:auto!important;border:0;border-radius:0;z-index:1000}
+:root.full .hint{display:none}:root.full .hud{top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))}:root.full .goroom{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.viewport{container-type:inline-size}
+@container (max-width:600px){.hud{top:62px;right:76px!important;max-width:none!important}:root.full .hud{top:calc(62px + env(safe-area-inset-top,0px))}}
+@container (max-width:860px){.iso{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}.iso .x{grid-column:2}.iso .tr{grid-column:1/3;grid-row:2}.iso .now{grid-column:1/3;grid-row:3}.iso dl{grid-column:1/3;grid-row:4;gap:2px 16px}}
+@container (max-width:560px){.iso dl{display:grid;grid-template-columns:minmax(0,1fr)}.iso:not(.bare) .tr{grid-template-columns:auto auto minmax(0,1fr)}.iso:not(.bare) .trk{grid-column:1/4;grid-row:2}.iso dl div{justify-content:space-between}}
+@media (max-width:600px){.hint{display:none}.hud{padding:5px 9px}.hud .t{font-size:12px;letter-spacing:-.2px}.hud .m{font-size:11.5px;letter-spacing:-.2px}.labels .lbl{font-size:10px;padding:1px 4px}.goroom:not([hidden])~.rnote{bottom:66px}:root.full .viewport .rnote{bottom:calc(86px + env(safe-area-inset-bottom,0px))}:root.full .viewport .goroom:not([hidden])~.rnote{bottom:calc(138px + env(safe-area-inset-bottom,0px))}:root.isolating .viewport{aspect-ratio:3/5.2}.iso{padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px));gap:7px 8px}.iso .tr{gap:6px}}
+@media (max-height:520px) and (orientation:landscape){:root.full .iso dl{display:none}}
 .find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
 .find input{font:inherit;font-size:14px;padding:7px 9px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0;width:100%}
 .isoBtn{width:100%}
@@ -163,7 +186,7 @@ td.k{white-space:nowrap;font-weight:600}
   <header>
     <div class="eyebrow">천안 일봉공원 호반써밋 센트럴파크 2BL · 201~215동 · 1,284세대</div>
     <h1>2BL 단지 전체 3D 모형과 동지 일조</h1>
-    <p class="sub">2차 사업계획 변경 배치도(G-016·G-017·G-018, 2022.05)에서 세대 윤곽과 지반 높이를 읽어 만든 매스 모형입니다. 동지(12월 22일) 하루 동안 해가 움직이며 생기는 그림자와, 세대별 일조시간 자체 계산값을 보여 줍니다. <b>자체 계산은 협의회 참고용이며 공식 일조분석보고서를 대신하지 않습니다.</b></p>
+    <p class="sub">2차 사업계획 변경 배치도(G-016·G-017·G-018, 2022.05)에서 세대 윤곽과 지반 높이를 읽어 만든 3D 모형입니다. 동지(12월 22일) 하루 동안 해가 움직이며 생기는 그림자와, 세대별 일조시간 자체 계산값을 보여 줍니다. <b>자체 계산은 협의회 참고용이며 공식 일조분석보고서를 대신하지 않습니다.</b></p>
     <div class="facts">
       <span class="fact">15개 동 · 55개 라인</span>
       <span class="fact">동지 08:00–16:00 (진태양시, 보고서와 같은 기준)</span>
@@ -180,15 +203,18 @@ td.k{white-space:nowrap;font-weight:600}
         <div class="labels" id="labels"></div>
         <div class="tip" id="tip" hidden></div>
         <div class="hud"><span class="t" id="hudT">동지 12:00</span><span class="m" id="hudM">실시간 햇빛</span></div>
-        <div class="hint">드래그 회전 · 우클릭 이동 · 휠 확대 · 세대 클릭 = 포커스</div>
+        <div class="hint">끌면 회전 · 휠은 확대 · 누른 곳이 가운데로 · 나침반은 우리 단지로</div>
+        <button type="button" class="goroom" id="goRoom" hidden></button>
         <div class="compass" id="compass" aria-hidden="true"><svg viewBox="-30 -30 60 60">
           <circle class="ring" r="28"/><g id="rose"><path class="nn" d="M0,-14 L4.5,0 L-4.5,0Z"/><path class="ss" d="M0,14 L4.5,0 L-4.5,0Z"/><text class="nt" x="0" y="-16.5" text-anchor="middle">N</text></g>
           <circle class="sundot" id="sunDot" r="4.5" cx="0" cy="-24"/></svg></div>
-        <div class="iso" id="iso" hidden role="region" aria-label="세대 포커스">
+        <div class="room" id="room" hidden><p id="roomMsg">거실 화면을 준비하는 중…</p></div>
+        <div class="iso" id="iso" hidden role="region" aria-label="거실 햇빛 보기">
           <div class="nm"><b id="isoName"></b><span id="isoSub"></span></div>
-          <dl><dt>협의회 계산</dt><dd id="isoCalc"></dd><dt>2021.8 보고서</dt><dd id="isoRep"></dd><dt>그라몽 2023.05</dt><dd id="isoG23"></dd><dt>지금 거실 중앙</dt><dd class="now" id="isoNow"></dd></dl>
-          <div class="tr"><button type="button" id="isoPlay" aria-pressed="false" aria-label="동지 하루 재생">▶</button><input type="range" id="isoT" min="480" max="958" step="2" value="720" aria-label="동지 시각"><span class="time" id="isoTime">12:00</span></div>
-          <div class="xr"><button type="button" id="isoRot" aria-pressed="false">360° 회전</button><button type="button" class="x" id="isoExit">← 전체 보기로 돌아가기<kbd>Esc</kbd></button></div>
+          <button type="button" class="x" id="isoExit">← 단지로 돌아가기</button>
+          <div class="tr"><select id="isoMo" aria-label="달"></select><button type="button" id="isoPlay" aria-pressed="false" aria-label="하루 재생">▶</button><div class="trk"><canvas id="isoBar" aria-hidden="true"></canvas><input type="range" id="isoT" min="480" max="958" step="2" value="720" aria-label="시각"></div><span class="time" id="isoTime"></span></div>
+          <p class="now" id="isoNow" role="status"></p>
+          <dl><div><dt>협의회 계산</dt><dd id="isoCalc"></dd></div><div><dt>보고서 2021.8</dt><dd id="isoRep"></dd></div><div><dt>그라몽 2023.05</dt><dd id="isoG23"></dd></div></dl>
         </div>
         <div class="capnote">천안 일봉공원 호반써밋 센트럴파크 2BL · 동지 그림자와 거실면 일조(밝음 = 해 듦) · 협의회 자체 모형, 참고용 — 옥탑·조경·정밀 지형 미반영</div>
         <div class="load" id="load">모형을 불러오는 중…</div>
@@ -198,12 +224,12 @@ td.k{white-space:nowrap;font-weight:600}
 
     <aside>
       <div class="card">
-        <h2>동·호 찾기 — 세대 포커스</h2>
+        <h2>동·호 찾기 — 거실에서 햇빛 보기</h2>
         <form class="find" id="find" autocomplete="off">
-          <input type="text" id="findQ" placeholder="예: 210-1403, 210동 1403호" aria-label="동·호 입력 (예: 210-1403)" enterkeyhint="go">
+          <input type="text" id="findQ" placeholder="예: 205-1201, 205동 1201호" aria-label="동·호 입력 (예: 205-1201)" enterkeyhint="go">
           <button type="submit">보기</button>
         </form>
-        <p class="note" id="findMsg" role="status">찾은 세대 한 층을 강조하고 단지 나머지는 흐리게 보여 줍니다. 그림자는 그대로입니다.</p>
+        <p class="note" id="findMsg" role="status">동·호를 넣으면 그 집 거실에서 창을 바라본 모습으로, 달과 시각에 따라 해가 드는 것을 보여 줍니다.</p>
       </div>
       <div class="card">
         <h2 id="dateTitle">날짜·시각 — 동지(12.22)</h2>
@@ -244,7 +270,9 @@ td.k{white-space:nowrap;font-weight:600}
         <div class="btns" id="views">
           <button type="button" data-v="aerial" aria-pressed="true">남서 조감</button>
           <button type="button" data-v="top" aria-pressed="false">위에서 (북↑)</button>
-          <button type="button" data-v="d210" aria-pressed="false">210동</button>
+          <button type="button" data-v="drone" aria-pressed="false">드론 시점</button>
+          <button type="button" data-v="gate" aria-pressed="false">정문 앞</button>
+          <button type="button" data-v="walk" aria-pressed="false">단지 안 걷기</button>
         </div>
         <div class="btns dongs" id="dongBtns" aria-label="동 바로가기"></div>
       </div>
@@ -278,7 +306,7 @@ td.k{white-space:nowrap;font-weight:600}
         <li><b>라인(호) 배정</b>: 도면 위(동쪽)부터 1호. 층수·블록 표기로 라인이 갈리는 동에서는 모두 이 순서가 맞았습니다. 층수로 확인된 라인만 ‘확정’, 순서 규칙으로만 정한 라인은 ‘추정’입니다.</li>
         <li><b>일조 계산</b>: 진태양시 08~16시 2분 간격, 분석점은 거실면 중앙 바닥+1.2m. 가림 요소는 15개 동, 코어, 부대시설(높이 가정), 층수 표기가 읽히는 단지 밖 건물(두레현대·동일하이빌)입니다. 조경수, 옹벽, 발코니 돌출 세부는 빠졌습니다.</li>
         <li><b>시각 기준</b>: 단지 내 일조분석보고서(2020.12·2021.8)와 같이 <b>진태양시</b>를 씁니다. 12:00에 해가 정남에 오고, 동지 12:00 고도는 29.76°로 2021.8 보고서 표와 같습니다. 진태양시는 한국 시계보다 동지에 약 30분 빠릅니다(진태양시 12:00 = 시계 약 12:30). 2026.12.7 이전 버전은 시계 시각으로 계산해 해가 30분 늦게 움직였습니다.</li>
-        <li><b>민감한 결과</b>: 210동 3라인(1403호 포함)과 211동 3라인은 진태양시 12:45 무렵까지 211동 날개가 거실면 중앙을 가립니다. 15:00까지 연속 일조가 2시간을 조금 넘는 정도(1403호 연속 2:14)라, 가림이 몇 분만 길어져도 미달로 바뀝니다. 시계 시각으로 계산하던 이전 버전에서는 210동 3라인 34세대 중 8세대만 확보로 나왔습니다. 실제 창 위치가 있는 동평면도로 다시 확인해야 합니다.</li>
+        <li><b>민감한 결과</b>: 210동 3라인과 211동 3라인은 진태양시 12:45 무렵까지 211동 날개가 거실면 중앙을 가립니다. 15:00까지 연속 일조가 2시간을 조금 넘는 정도인 세대가 많아, 가림이 몇 분만 길어져도 미달로 바뀝니다. 시계 시각으로 계산하던 이전 버전에서는 210동 3라인 34세대 중 8세대만 확보로 나왔습니다. 실제 창 위치가 있는 동평면도로 다시 확인해야 합니다.</li>
       </ul>
     </div>
   </section>
@@ -474,12 +502,6 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     const c = build([Cw, Cr], [M.ctx, M.ctxRoof]); c.castShadow = c.receiveShadow = true; c.name = 'outside-buildings'; c.userData.outside = true; GROUPS.outside.userData.outside = true; GROUPS.outside.add(c);
   }
 
-  // ---------- 1403호 marker (210동 3라인 14층, 분석점 위치)
-  const W210_3 = D.dongs['210'].w.find(w=> w.l===3);
-  const U1403 = UNITS.find(u=> u.dong==='210' && u.w.l===3 && u.f===14);
-  const mk = new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 12), M.mark);
-  mk.position.set(W210_3.ap[0] + W210_3.n[0]*0.8, U1403.y0 + 1.4, W210_3.ap[1] + W210_3.n[1]*0.8); scene.add(mk);
-
   // ---------- lights & sun
   const hemi = new THREE.HemisphereLight(0xEEF3FF, 0x7A7468, 0.55); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xFFF3E0, 1.9); sun.castShadow = true;
@@ -528,14 +550,16 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   function nearJ(s, c = crit){ return c==='con' ? s.con>=90 : c==='tot' ? s.tot>=180 : (s.con>=90 || s.tot>=180); }
   // 그라몽 2023.05: r[13..15] = [총, 연속, 확보], r[16] = 1이면 추산(세대별 표가 없는 13개 동, work/sun/est_g23.js)
   function g23Stat(r){ return r.length > 13 ? {tot:r[13], con:r[14], est:!!r[16]} : null; }
+  const REAL_W = [1,1,1], realOK = ()=> !(window.REAL && !window.REAL.ok());   // 실사를 쓸 수 없는 기기에서만 옛 색
+  const color3 = s=> judge(s) ? COL['--c-ok'] : nearJ(s) ? COL['--c-near'] : COL['--c-fail'];
   function unitColor(u){
-    const r = u.row;
+    const r = u.row; if (mode === 'live' && realOK()) return REAL_W;
     if (mode === 'live'){ const k = Math.max(0, Math.min(239, Math.floor((minute-480)/2))); return curBits(u)[k] ? COL['--c-lit'] : COL['--c-dark']; }
-    if (mode === 'calc'){ const s = curStat(u); if (!s) return COL['--c-none']; if (judge(s)) return COL['--c-ok']; if (s.tot===0) return COL['--c-zero']; if (nearJ(s)) return COL['--c-near']; return COL['--c-fail']; }
-    if (mode === 'g23'){ const s = g23Stat(r); if (!s) return COL['--c-none']; if (judge(s)) return COL['--c-ok']; if (s.tot===0) return COL['--c-zero']; if (nearJ(s)) return COL['--c-near']; return COL['--c-fail']; }
+    if (mode === 'calc'){ const s = curStat(u); return s ? color3(s) : COL['--c-none']; }
+    if (mode === 'g23'){ const s = g23Stat(r); return s ? color3(s) : COL['--c-none']; }
     // report 2021.8 (only where line mapping is 확정/추정 and a value exists)
     if (r[7] < 0 || !(u.w.cf==='확정' || u.w.cf==='추정')) return COL['--c-none'];
-    return r[7] ? COL['--c-ok'] : COL['--c-fail'];
+    return color3({tot:r[5], con:r[6]});
   }
   let selected = null;
   function paint(){
@@ -553,7 +577,11 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
 
   // ---------- time
   const tEl = document.getElementById('t'), tval = document.getElementById('tval'), sunv = document.getElementById('sunv');
-  const hudT = document.getElementById('hudT'), hudM = document.getElementById('hudM');
+  const hudT = document.getElementById('hudT'), hudM = document.getElementById('hudM'); let hudSun = '';
+  function hudMode(){   // 날짜 상자 둘째 줄: 지금 보는 세대 색 + 해 위치(실시간) 또는 색 뜻
+    const live = mode === 'live', S3 = [['--c-ok','충족'],['--c-near','근접'],['--c-fail','미달']].concat(mode === 'rep' ? [['--c-none','값 없음']] : []);
+    hudM.innerHTML = MODE_NAME[mode]+(live ? ' <em>· '+hudSun+(realOK() ? '' : ' · 밝음 = 해 듦')+'</em>' : '<span class="lg">'+S3.map(([k,t])=> '<span><i style="background:var('+k+')"></i>'+t+'</span>').join('')+'</span>');
+  }
   function setMinute(m){
     m = Math.max(480, Math.min(959, m)); minute = Math.floor(m); tEl.value = Math.min(958, Math.round(m/2)*2);
     const p = sunPos(m), r = Math.PI/180;
@@ -564,10 +592,11 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     const hh = String(Math.floor(minute/60)).padStart(2,'0')+':'+String(minute%60).padStart(2,'0');
     const km = Math.round(kstOf(minute)), kh = String(Math.floor(km/60)).padStart(2,'0')+':'+String(km%60).padStart(2,'0');
     tval.textContent = hh; tval.title = '진태양시 '+hh+' = 한국 시각 약 '+kh; sunv.textContent = '방위 '+p.az.toFixed(0)+'° · 고도 '+p.alt.toFixed(1)+'° · 시계 '+kh;
-    hudT.textContent = dateLbl()+' '+hh+' 진태양시 (시계 '+kh+') · 태양 방위 '+p.az.toFixed(0)+'° 고도 '+p.alt.toFixed(0)+'°';
+    hudT.textContent = innerWidth <= 600 ? dateLbl()+' 시계 '+kh+' (진태양시 '+hh+')' : dateLbl()+' '+hh+' 진태양시 (시계 '+kh+')';
+    hudSun = '태양 방위 '+p.az.toFixed(0)+'° 고도 '+p.alt.toFixed(0)+'°'; hudMode();
     const bin = Math.max(0, Math.min(239, Math.floor((minute-480)/2)));
-    if (mode === 'live' && bin !== lastBin) paint(); lastBin = bin; dirty = true;
-    if (iso.active) isoTick();
+    if (mode === 'live' && bin !== lastBin && !realOK()) paint(); lastBin = bin; dirty = true;
+    isoTick();
     window.dispatchEvent(new CustomEvent('site-time', {detail:{minute, az:p.az, alt:p.alt}}));
   }
   let lastBin = -1; const sunDir = new THREE.Vector3(0,1,0); let sunAz = 180, sunAlt = 30;
@@ -582,9 +611,9 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   // ---------- modes & legend
   const legend = document.getElementById('legend'), modeNote = document.getElementById('modeNote');
   const LEG = {
-    live: [['--c-lit','이 시각 거실면에 해가 듦'],['--c-dark','해가 안 듦(가림 또는 해가 면 뒤쪽)'],['--amber','1403호']],
-    calc: [['--c-ok','기준 충족'],['--c-near','근접(연속 1.5시간·총 3시간 이상)'],['--c-fail','미달'],['--c-zero','0분']],   // setCrit()가 근접 문구를 바꿈
-    rep:  [['--c-ok','보고서 확보'],['--c-fail','보고서 미확보'],['--c-none','보고서 값 없음·라인 미배정']],
+    live: [['--c-lit','이 시각 거실면에 해가 듦'],['--c-dark','해가 안 듦(가림 또는 해가 면 뒤쪽)']],
+    calc: [['--c-ok','기준 충족'],['--c-near','근접(연속 1.5시간·총 3시간 이상)'],['--c-fail','미달(0분 포함)']],   // setCrit()가 근접 문구를 바꿈
+    rep:  null,
     g23:  null   // = LEG.calc (아래에서 같은 배열로 연결)
   };
   const NOTE = {
@@ -593,14 +622,18 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     rep:  '2021.8 단지 내 일조분석보고서 값입니다. 라인 배정이 추정인 동이 많고, 212동 18층처럼 보고서에 없는 세대는 회색입니다.',
     g23:  ''
   };
-  LEG.g23 = LEG.calc;
+  LEG.g23 = LEG.calc; LEG.rep = LEG.calc.concat([['--c-none','보고서에 값 없음']]); const LEG_LIVE0 = LEG.live;
+  const NOTE_REAL = '고른 달과 시각의 햇빛이 실사 건물에 그대로 들어오는 화면입니다. 나무도 고른 달에 맞춰 바뀝니다. 도로·나무 자리는 도면, 외벽 색은 드론 영상·사진을 보고 만들었고 창문 모양, 옥상 시설, 자동차는 추정입니다. 실사 켬에서 보이는 1블럭은 공식 배치도와 층수표를 보고 대략 세운 것이고, 주변 길과 건물 자리는 오픈스트리트맵(© OpenStreetMap contributors) 자료이며 산 높이와 나무, 일부 층수는 추정입니다.';
   const MODE_NAME = {live:'실시간 햇빛', calc:'협의회 계산', rep:'보고서(2021.8) 확보 여부', g23:'그라몽 2023.05'};
   function setMode(m){
     mode = m; MODE_NAME.calc = '협의회 계산 ('+dateLbl()+' · '+CRIT_SHORT[crit]+')';
     NOTE.calc = '협의회 계산(참고용) — 세대마다 '+dateLbl()+' 진태양시 08~16시 동안 거실면에 해가 든 시간(총·연속)을 2분 단위로 더해 '+CRIT_NAME[crit]+'으로 판정한 색입니다. 옥탑·조경·정밀 지형 미반영, 분석점은 거실면 중앙 1곳.'+(month!==11 ? ' 판례 기준은 동지 기준이라 이 달 값은 참고용입니다.' : '');
     NOTE.rep = '2021.8 단지 내 일조분석보고서 값(동지)입니다. 라인 배정이 추정인 동이 많고, 212동 18층처럼 보고서에 없는 세대는 회색입니다.'+(month!==11 ? ' 보고서는 동지 값만 있어 월을 바꿔도 같습니다.' : ''); MODE_NAME.g23 = '그라몽 2023.05 (동지 · '+CRIT_SHORT[crit]+')'; NOTE.g23 = '그라몽 2023.05 일조장해보고서(사후환경영향조사)의 동지 세대별 총·연속 일조로 '+CRIT_NAME[crit]+'을 판정한 색입니다. 세대별 표가 있는 206·209동은 보고서 값이고, 나머지 13개 동은 추산입니다: 2021.8 보고서 세대값(설계 변화가 큰 208동은 협의회 계산 값)에 동마다 총·연속 보정 시간을 더해, 보고서 표 1-7의 동별 「총 4시간」「연속 2시간」「확보」 세대 수와 같게 맞췄습니다(합계 857세대). 같은 방법을 206·209동에 써 보면 판정이 100%·93.8% 일치합니다.'+(month!==11 ? ' 보고서는 동지 값만 있어 월을 바꿔도 같습니다.' : ''); document.querySelectorAll('#modes button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.m===m)));
+    NOTE.rep = '2021.8 단지 내 일조분석보고서의 동지 세대별 총·연속 일조를 '+CRIT_NAME[crit]+'으로 나눈 색입니다. 라인 배정이 추정인 동이 많고, 212동 18층처럼 보고서에 없는 세대는 회색입니다.'+(month!==11 ? ' 보고서는 동지 값만 있어 월을 바꿔도 같습니다.' : '');
+    MODE_NAME.rep = '보고서 2021.8 (동지 · '+CRIT_SHORT[crit]+')'; const rl = m === 'live' && realOK(); if (rl) NOTE.live = NOTE_REAL; LEG.live = rl ? (selected ? [['--amber','고른 세대']] : []) : LEG_LIVE0;
+    document.querySelectorAll('#modes button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.m === m)));
     legend.innerHTML = LEG[m].map(([k,t])=> '<span><i style="background:var('+k+')"></i>'+t+'</span>').join('');
-    modeNote.textContent = NOTE[m]; hudM.textContent = iso.active ? ISO_HUD : MODE_NAME[m] + (m==='live' ? ' · 밝음 = 해 듦, 어두움 = 그늘' : '');
+    modeNote.textContent = NOTE[m]; hudMode(); window.dispatchEvent(new CustomEvent('site-mode', {detail:{mode:m}}));
     paint();
   }
   document.getElementById('modes').addEventListener('click', e=>{ const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
@@ -609,16 +642,32 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   const labels = [];
   function addLabel(text, pos, cls){ const el = document.createElement('div'); el.className = 'lbl '+(cls||''); el.textContent = text; labelsEl.appendChild(el); const L = {el, pos:new THREE.Vector3(...pos)}; labels.push(L); return L; }
   Object.entries(dongInfo).forEach(([dk, di])=> addLabel(dk+'동', [di.c[0], di.top+3, di.c[1]]));
-  const lbl1403 = addLabel('1403호', [mk.position.x, mk.position.y+1.5, mk.position.z], 'amb');
+  // 1블럭·학교·유치원 이름 (동 번호와 같은 표시, 실사 켬에서만)
+  const AROUND = [['1블럭',[14,124,-300]],['신용초',[-112,72,140]],['용곡중',[-14,68,293]],['용소초',[184,68,299]],['셀라유치원',[128,60,350]]].map(([t,p])=>{ const L = addLabel(t,p); L.el.hidden = true; L.pr = 1; return L; });
+  // 주변 아파트 이름 (50% 투명도). [이름, x, z, 층수] 자리와 층수: 오픈스트리트맵 단지 경계 안 동들의 가운데 (work/real/around_src)
+  const APTS = [['두레현대1차',-117,-22,24],['두레현대2차',-300,134,22],['동일하이빌1단지',327,19,15],['동일하이빌2단지',173,29,15],['동일하이빌3단지',258,222,19],['동일하이빌4단지',478,258,20],['용곡더쉴',-155,303,13],['성지새말1단지',-313,-213,24],['성지새말2단지',-263,-39,24],['현대1차',-150,-318,14],['현대2차',-45,-286,15],['현대3차',-265,-437,20],['삼성쉐르빌',305,423,18],['한라비발디',2,512,25],['향촌현대',-319,328,20],['우림필유',582,-45,18],['한라동백2차',-340,566,24],['대주피오레',-585,29,15],['다가동신성',257,-566,14],['범양마더빌1차',-576,-177,15],['한화꿈에그린',395,-570,15],['해피트리',610,-549,20],['초원그린타운',-662,525,15]].map(([t,x,z,f])=>{ const L = addLabel(t, [x, 50+f*2.85+9, z], 'apt'); L.el.hidden = true; L.pr = -1; L.far = 1150; L.f = f; return L; });
+  let aptY = false; AROUND[0].el.classList.add('apt'); AROUND[0].far = 1500;
+  window.addEventListener('site-around', e=>{ const on = !!(e.detail && e.detail.on); if (on && !aptY && window.REAL && window.REAL.heightAt){ aptY = true; APTS.forEach(L=>{ L.pos.y = window.REAL.heightAt(L.pos.x, L.pos.z)+L.f*2.85+9; }); }
+    AROUND.concat(APTS).forEach(L=>{ L.el.hidden = !on; }); dirty = true; });
   const selLbl = addLabel('', [0,0,0], 'amb'); selLbl.el.hidden = true;
   const v3 = new THREE.Vector3();
+  const occR = new THREE.Raycaster(), occD = new THREE.Vector3();
+  function aptBehind(L){   // 우리 단지 건물이나 산에 가려진 아파트 이름은 숨김 (드론이 날 때는 0.3초마다만 다시 잼)
+    const now = performance.now(), fl = window.REAL && window.REAL.flying && window.REAL.flying(); if (fl && L.ot && now - L.ot < 300) return L.oc; L.ot = now;
+    const c = camera.position, d = c.distanceTo(L.pos); if (d > L.far) return L.oc = true; occD.copy(L.pos); occD.y -= 14; occD.sub(c).normalize(); occR.set(c, occD); occR.far = d;
+    if (occR.intersectObjects(dongMeshes, false).length) return L.oc = true;
+    const H = window.REAL && window.REAL.heightAt; if (H) for (let t = 40; t < d-30; t += 25) if (c.y+occD.y*t < H(c.x+occD.x*t, c.z+occD.z*t)+(t < d-150 ? 9 : 0)) return L.oc = true;
+    return L.oc = false;
+  }
   function placeLabels(){
     const w = vp.clientWidth, h = vp.clientHeight;
     for (const L of labels){ if (L.el.hidden) continue;
       v3.copy(L.pos).project(camera);
-      const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+      const vis = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05 && !(L.far && aptBehind(L));
       L.el.style.display = vis ? '' : 'none';
-      if (vis){ L.el.style.left = ((v3.x+1)/2*w)+'px'; L.el.style.top = ((1-v3.y)/2*h)+'px'; } }
+      if (vis){ L.el.style.left = ((v3.x+1)/2*w)+'px'; L.el.style.top = ((1-v3.y)/2*h)+'px'; } L.sc = vis ? [(v3.x+1)/2*w, (1-v3.y)/2*h, camera.position.distanceTo(L.pos)] : null; }
+    if (!(window.REAL && window.REAL.around && window.REAL.around())) return;
+    const put = []; labels.filter(L=> !L.el.hidden && L.sc).sort((a,b)=> (b.pr||0)-(a.pr||0) || a.sc[2]-b.sc[2]).forEach(L=>{ const hw = L.el.textContent.length*5.6+8, [x,y] = L.sc; if (put.some(q=> Math.abs(q[0]-x) < q[2]+hw && Math.abs(q[1]-y) < 21)) L.el.style.display = 'none'; else put.push([x,y,hw]); });
   }
 
   // ---------- unit panel
@@ -646,7 +695,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
       '</dl>'+ monthTable(u) +
       '<p class="note">연속은 09–15시 안의 최장 연속, 총은 08–16시 합계입니다. 자체 계산은 거실면 중앙 바닥+1.2m 한 점 기준이며 옥탑·조경·정밀 지형은 반영하지 않았습니다.'+
       (w.cf!=='확정' ? ' 이 라인의 호 번호는 동→서 순서 규칙으로 정한 추정입니다.' : '')+'</p>'+
-      '<button type="button" class="isoBtn" data-iso="1"'+(iso.active && iso.unit===u ? ' hidden' : '')+'>이 세대 포커스</button>';
+      '<button type="button" class="isoBtn" data-iso="1"'+(iso.active ? ' hidden' : '')+'>이 집 거실에서 햇빛 보기</button>';
   }
   function monthTable(u){
     if (!monthsReady) return '<p class="note">월별 일조를 불러오는 중…</p>';
@@ -660,10 +709,11 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     document.getElementById('isoCalc').textContent = dateLbl()+' 총 '+hm(s.tot)+' · 연속 '+hm(s.con)+(judge(s) ? ' · 확보' : ' · 미달');
     const gs = g23Stat(u.row); document.getElementById('isoG23').textContent = gs ? (gs.est ? '추산 ' : '')+'총 '+fmt(gs.tot)+' · 연속 '+fmt(gs.con)+(judge(gs) ? ' · 확보' : ' · 미달') : '값 없음';
   }
+  const goRoom = document.getElementById('goRoom');
   function select(u){
-    selected = u; paint(); if (!u) return; showUnit(u);
-    if (u !== U1403){ selLbl.el.hidden = false; selLbl.el.textContent = (u.f*100+u.w.l)+'호'; selLbl.pos.set(u.w.ap[0], u.y0+2.2, u.w.ap[1]); }
-    else selLbl.el.hidden = true;
+    selected = u; paint(); selLbl.el.hidden = !u; goRoom.hidden = !u; if (!u){ dirty = true; return; } showUnit(u);
+    selLbl.el.textContent = (u.f*100+u.w.l)+'호'; selLbl.pos.set(u.w.ap[0], u.y0+2.2, u.w.ap[1]);
+    goRoom.textContent = u.dong+'동 '+(u.f*100+u.w.l)+'호 거실에서 햇빛 보기'; dirty = true;
   }
 
   // ---------- picking
@@ -682,30 +732,55 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     else { tip.hidden = true; canvas.style.cursor = ''; }
   });
   canvas.addEventListener('pointerleave', ()=>{ tip.hidden = true; });
-  canvas.addEventListener('pointerdown', ev=>{ downAt = [ev.clientX, ev.clientY]; });
-  canvas.addEventListener('pointerup', ev=>{ if (!downAt) return; const mv = Math.hypot(ev.clientX-downAt[0], ev.clientY-downAt[1]); downAt = null; if (mv > 6) return; const u = pick(ev); if (u && u !== iso.unit){ select(u); enterIso(u); } });
+  // 누른 지점까지의 거리를 재서 그곳을 화면 한가운데(회전 중심)로. 가려지지 않게 바라보던 줄을 따라 다가감
+  let fingers = 0, multi = false, tapEnd = 0;
+  function hitPoint(){
+    let best = null; const see = o=>{ const h = ray.intersectObjects(o, false)[0]; if (h && (!best || h.distance < best.distance)) best = h; };
+    see(dongMeshes); const RL = window.REAL, far = !!(RL && RL.around && RL.around()), O = ray.ray.origin, V = ray.ray.direction; GROUPS.facilities.traverse(o=>{ if (o.isMesh) see([o]); });
+    if (far || !(RL && RL.active())) GROUPS.outside.traverse(o=>{ if (o.isMesh) see([o]); });
+    if (far) see(RL.AR.group.children.filter(o=> o.isMesh && !o.isInstancedMesh && /^(real-b1|real-town|town2)$/.test(o.name)));
+    const H = RL && RL.heightAt, lim = best ? best.distance : 1500; let gd = 0;
+    for (let t=2, p=0; t<lim; p=t, t+=3){ const x = O.x+V.x*t, z = O.z+V.z*t, y = O.y+V.y*t; if (y < (H ? H(x,z) : 50)){ let a=p, b=t; for (let i=0;i<8;i++){ const m=(a+b)/2; if (O.y+V.y*m < (H ? H(O.x+V.x*m, O.z+V.z*m) : 50)) b=m; else a=m; } gd = b; break; } }
+    const P = gd ? O.clone().addScaledVector(V, gd) : best ? best.point.clone() : null;
+    if (P && !far && (P.x < -95 || P.x > 240 || P.z < -160 || P.z > 312)) return null;   // 주변이 안 보일 때 빈 바닥은 무시
+    return P;
+  }
+  function centerOn(P){
+    const c = camera.position, d0 = c.distanceTo(controls.target), dir = c.clone().sub(P), L = dir.length(); dir.normalize();
+    if (dir.y < 0.2 && c.y > P.y + 40){ dir.y = 0.2; dir.normalize(); }
+    const p1 = L <= d0 && dir.y >= 0 ? c.clone() : P.clone().addScaledVector(dir, Math.min(L, Math.max(60, d0)));
+    controls.autoRotate = false; tapEnd = performance.now() + 700;
+    if (reduce || CAP){ camera.position.copy(p1); controls.target.copy(P); controls.update(); dirty = true; return; }
+    anim = {p0:c.clone(), t0:controls.target.clone(), p1, t1:P.clone(), s:performance.now(), ms:650};
+  }
+  canvas.addEventListener('pointerdown', ev=>{ fingers++; if (fingers > 1) multi = true; downAt = [ev.clientX, ev.clientY]; if (anim && performance.now() > tapEnd) anim = null; });
+  window.addEventListener('pointercancel', ()=>{ fingers = 0; multi = false; downAt = null; });
+  window.addEventListener('pointerup', ev=>{ fingers = Math.max(0, fingers-1); const was = multi; if (!fingers) multi = false; if (!downAt || ev.target !== canvas){ if (!fingers) downAt = null; return; }
+    const mv = Math.hypot(ev.clientX-downAt[0], ev.clientY-downAt[1]); if (!fingers) downAt = null; if (was || mv > 7 || ev.button > 0 || performance.now() < tapEnd) return;
+    const u = pick(ev), P = hitPoint(); if (P) centerOn(P); if (u !== selected && (u || selected)){ select(u); if (mode === 'live') setMode(mode); } });
 
   // ---------- views
-  const n3 = W210_3.n;
   const VIEWS = {
-    aerial: {p:[SC[0]-300, 430, SC[2]+300], t:[SC[0]+10, 55, SC[2]+5]},
-    top:    {p:[SC[0], 600, SC[2]+0.6], t:[SC[0], 50, SC[2]]},
-    d210:   {p:[W210_3.ap[0]-0.54*150, U1403.y0+70, W210_3.ap[1]+0.84*150], t:[W210_3.ap[0]+12, U1403.y0+8, W210_3.ap[1]+14]},
-    c1403:  {p:[W210_3.ap[0]-0.66*125, U1403.y0+42, W210_3.ap[1]+0.75*125], t:[W210_3.ap[0]+14, U1403.y0+2, W210_3.ap[1]+16]},
-    v1403:  {p:[W210_3.ap[0]+n3[0]*55, U1403.y0+14, W210_3.ap[1]+n3[1]*55], t:[W210_3.ap[0], U1403.y0+1, W210_3.ap[1]]}
+    aerial: {p:[58-305, 436, 78+305], t:[58, 64, 78]},   // 단지 정가운데
+    top:    {p:[58, 620, 78.6], t:[58, 50, 78]},
+    drone:  {p:[-128,205,262], t:[62,72,82]},
+    gate:   {p:[74,46,268], t:[73,62,196], eye:1.9},
+    walk:   {p:[49,54,110], t:[14,67,74], eye:1.8}
   };
   Object.entries(dongInfo).forEach(([dk, di])=>{
     const h = di.top - D.dongs[dk].b;
     VIEWS['d'+dk] = VIEWS['d'+dk] || {p:[di.c[0]-0.9*h-60, di.top+30, di.c[1]+0.9*h+60], t:[di.c[0], D.dongs[dk].b + h*0.45, di.c[1]]};
   });
   let anim = null;
-  function goView(k, instant){
+  function goHome(){ goView('aerial'); }
+  function goView(k, instant){ if (window.REAL && window.REAL.flyStop) window.REAL.flyStop();
     const V = VIEWS[k]; if (!V) return;
     document.querySelectorAll('#views button, #dongBtns button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.v===k)));
     const t1 = new THREE.Vector3(...V.t), p1 = new THREE.Vector3(...V.p);
-    const asp = camera.aspect || 1.6, f = Math.pow(Math.max(1, 1.45/asp), 0.85);
+    const asp = camera.aspect || 1.6, f = V.eye ? 1 : Math.pow(Math.max(1, 1.45/asp), 0.85);
+    if (V.eye && window.REAL && window.REAL.heightAt) p1.y = window.REAL.heightAt(p1.x, p1.z) + V.eye;
     if (f > 1) p1.sub(t1).multiplyScalar(f).add(t1);
-    if (instant || reduce || CAP){ camera.position.copy(p1); controls.target.copy(t1); controls.update(); dirty = true; return; }
+    if (instant || reduce || CAP || V.eye){ anim = null; camera.position.copy(p1); controls.target.copy(t1); controls.update(); dirty = true; return; }
     anim = {p0:camera.position.clone(), t0:controls.target.clone(), p1, t1, s:performance.now()};
   }
   const dongBtns = document.getElementById('dongBtns');
@@ -713,41 +788,12 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   document.getElementById('views').addEventListener('click', e=>{ const b = e.target.closest('button'); if (b){ if (iso.active) exitIso(true); goView(b.dataset.v); } });
   dongBtns.addEventListener('click', e=>{ const b = e.target.closest('button'); if (b){ if (iso.active) exitIso(true); goView(b.dataset.v); } });
 
-  // ---------- 세대 포커스. The whole site stays on screen but dimmed (desaturated, a little darker, semi-transparent);
-  // dimmed meshes keep castShadow, and the r128 shadow pass ignores transparency, so every shadow is still real.
-  // The chosen wing-floor slab is redrawn on top with its own textures, a warm glow, an orange outline and a label.
-  const DIM = {opacity:0.5, desat:0.65, dark:0.9, tint:[0.93, 0.95, 1.0], nearA:0.16};
-  const DIM_U = {uFocusD:{value:1e6}, uCamNF:{value:new THREE.Vector2(camera.near, camera.far)}};
-  function dimMaterial(m){
-    if (!m || m.userData.isDim) return m;
-    const c = m.clone(); c.userData = {isDim:true, src:m};
-    c.transparent = true; c.opacity = Math.min(m.opacity === undefined ? 1 : m.opacity, DIM.opacity); c.depthWrite = true;
-    if (c.color) c.color.multiply(new THREE.Color(DIM.tint[0], DIM.tint[1], DIM.tint[2]));
-    // desaturate + darken; anything clearly nearer than the focused unit fades further so it does not wall off the view
-    c.onBeforeCompile = sh=>{ sh.uniforms.uFocusD = DIM_U.uFocusD; sh.uniforms.uCamNF = DIM_U.uCamNF;
-      sh.fragmentShader = 'uniform float uFocusD; uniform vec2 uCamNF;\n' + sh.fragmentShader.replace('#include <dithering_fragment>',
-      '#include <dithering_fragment>\n{ float l_ = dot(gl_FragColor.rgb, vec3(0.2126,0.7152,0.0722)); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(l_), '+DIM.desat.toFixed(2)+') * '+DIM.dark.toFixed(2)+';'+
-      ' float zn_ = gl_FragCoord.z*2.0-1.0; float d_ = 2.0*uCamNF.x*uCamNF.y/(uCamNF.y+uCamNF.x-zn_*(uCamNF.y-uCamNF.x));'+
-      ' gl_FragColor.a *= mix('+DIM.nearA.toFixed(2)+', 1.0, smoothstep(uFocusD*0.62, uFocusD*0.93, d_)); }'); };
-    c.customProgramCacheKey = ()=> 'site-dim';
-    return c;
-  }
-  const OWN = [];   // buildings + facilities this page created (ground stays as is; outside buildings follow fade.js)
-  dongMeshes.forEach(o=> OWN.push(o)); GROUPS.facilities.traverse(o=>{ if (o.isMesh) OWN.push(o); });
-  function dimAll(on){
-    OWN.forEach(o=>{
-      if (on){ if (o.userData.focusSaved) return; const src = o.material; o.userData.focusSaved = src;
-        o.material = Array.isArray(src) ? src.map(dimMaterial) : dimMaterial(src); }
-      else if (o.userData.focusSaved){ [].concat(o.material).forEach(m=>{ if (m && m.userData.isDim) m.dispose(); }); o.material = o.userData.focusSaved; delete o.userData.focusSaved; }
-    });
-  }
-  const iso = {active:false, unit:null, mesh:null, aux:null, saved:null};
-  const ISO_HUD = '세대 포커스 · 나머지는 흐리게';
+  // ---------- 거실에서 햇빛 보기: 고른 세대 거실에서 창을 바라본 모습을 living.html로 겹쳐 보여 줌
+  const iso = {active:false, unit:null};
   const isoEl = document.getElementById('iso'), isoT = document.getElementById('isoT'), isoPlay = document.getElementById('isoPlay');
-  const isoNow = document.getElementById('isoNow'), isoTime = document.getElementById('isoTime'), isoRot = document.getElementById('isoRot');
+  const isoNow = document.getElementById('isoNow'), isoTime = document.getElementById('isoTime'), isoMo = document.getElementById('isoMo'), isoBar = document.getElementById('isoBar'), roomEl = document.getElementById('room'), roomMsg = document.getElementById('roomMsg');
   const DIR_KO = ['북','북동','동','남동','남','남서','서','북서'];
-  function syncIsoPlay(){ if (!isoPlay) return; isoPlay.setAttribute('aria-pressed', String(playing)); isoPlay.textContent = playing ? '❚❚' : '▶'; isoPlay.setAttribute('aria-label', playing ? '재생 멈춤' : '동지 하루 재생'); }
-  function syncRot(){ isoRot.setAttribute('aria-pressed', String(controls.autoRotate)); isoRot.textContent = controls.autoRotate ? '회전 멈춤' : '360° 회전'; }
+  function syncIsoPlay(){ if (!isoPlay) return; isoPlay.setAttribute('aria-pressed', String(playing)); isoPlay.textContent = playing ? '❚❚' : '▶'; isoPlay.setAttribute('aria-label', playing ? '재생 멈춤' : '하루 재생'); }
   function findUnit(q){
     if (q && q.dong) q = q.dong + '-' + q.ho;
     const s = String(q||'').normalize('NFKC'); const g = s.match(/\d+/g); if (!g) return null;
@@ -762,123 +808,49 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     const ls = d.w.map(w=> w.l).sort((a,b)=>a-b);
     return dk+'동은 '+ls[0]+'~'+ls[ls.length-1]+'라인, '+Math.min(...d.w.map(w=>w.low))+'~'+Math.max(...d.w.map(w=>w.top))+'층입니다.';
   }
-  const GLOW = '#FF8A1C';
-  function buildIso(u){
-    const d = u.d, w = u.w, poly0 = P2(w.p), y2 = d.b + d.ff;
-    const poly = inset(poly0, -0.08);     // a hair outside the dimmed dong so it is never blended over
-    const B = {main:Bucket(), side:Bucket(), top:Bucket(), bot:Bucket()};
-    walls(null, poly, u.y0 - 0.03, u.y1 + 0.03, y2, -1, WHITE, n=> (n[0]*w.n[0]+n[1]*w.n[1] > 0.64 ? B.main : B.side));
-    cap(B.top, poly, u.y1 + 0.03, true); cap(B.bot, poly, u.y0 - 0.03, false);
-    const is99 = d.w.some(x=> x.t.startsWith('99'));
-    const fm = [is99?M.f99:M.f84, M.side, M.roof, M.core].map(m=>{ const c = m.clone(); c.emissive = lin(GLOW); c.emissiveIntensity = 0.2; return c; });
-    const mesh = build([B.main, B.side, B.top, B.bot], fm);
-    mesh.castShadow = false; mesh.receiveShadow = true; mesh.name = 'focus-unit';
-    let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; poly.forEach(p=>{ x0=Math.min(x0,p[0]); x1=Math.max(x1,p[0]); z0=Math.min(z0,p[1]); z1=Math.max(z1,p[1]); });
-    const c = new THREE.Vector3((x0+x1)/2, (u.y0+u.y1)/2, (z0+z1)/2), r = Math.max(4, Math.hypot(x1-x0, z1-z0)/2);
-    const aux = new THREE.Group(); aux.name = 'focus-aux';
-    // outline (edges of the slab) and a soft halo shell
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), new THREE.LineBasicMaterial({color:lin(GLOW)}));
-    const hp = inset(poly0, -1.4), HB = Bucket();
-    walls(HB, hp, u.y0 - 1.2, u.y1 + 1.2, 0, -1, WHITE); cap(HB, hp, u.y1 + 1.2, true); cap(HB, hp, u.y0 - 1.2, false);
-    const halo = build([HB], [new THREE.MeshBasicMaterial({color:lin(GLOW), transparent:true, opacity:0.34, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.BackSide})]);
-    halo.renderOrder = 5;
-    // analysis point (거실면 중앙 바닥+1.2m)
-    const apM = new THREE.MeshBasicMaterial({color:0xffffff});
-    const ap = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 10), apM);
-    ap.position.set(w.ap[0] + w.n[0]*0.3, u.y0 + 1.2, w.ap[1] + w.n[1]*0.3);
-    [edges, halo, ap].forEach(o=>{ o.castShadow = false; o.receiveShadow = false; aux.add(o); });
-    return {mesh, aux, c, r, ap, apM, fm};
+  const room = {fr:null, ready:false, last:0, t:0, sent:''};
+  const roomState = ()=>{ const u = iso.unit; return {dong:u.dong, line:u.w.l, floor:u.f, mon:month, min:Math.round(kstOf(minute))}; };
+  function roomSend(){   // 달·시각·세대가 바뀌면 거실 화면에 알림 (너무 잦지 않게)
+    if (!iso.unit || !room.ready) return; const wait = 70 - (performance.now() - room.last); clearTimeout(room.t);
+    if (wait > 0){ room.t = setTimeout(roomSend, wait); return; } const s = roomState(), k = JSON.stringify(s); if (k === room.sent) return; room.sent = k; room.last = performance.now();
+    room.fr.contentWindow.postMessage({to:'curtain3d', s}, '*');
   }
-  function disposeIso(){
-    if (!iso.mesh) return;
-    scene.remove(iso.mesh); scene.remove(iso.aux); iso.mesh.geometry.dispose(); iso.parts && iso.parts.fm.forEach(m=> m.dispose());
-    iso.aux.traverse(o=>{ if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m=> m.dispose()); });
-    iso.mesh = iso.aux = null;
+  window.addEventListener('message', e=>{ const m = e.data; if (!room.fr || e.source !== room.fr.contentWindow || !m || m.from !== 'curtain3d') return;
+    if (m.ready){ room.ready = true; room.sent = ''; roomMsg.hidden = true; room.fr.style.visibility = ''; roomSend(); }
+    if (m.fail){ roomMsg.hidden = false; roomMsg.textContent = '이 기기에서는 거실 화면을 그릴 수 없어 숫자만 보여 드립니다.'; room.fr.remove(); room.fr = null; }
+    if (m.sun && iso.active) sayNow(m.sun, m.pc >= 3); });
+  function sayNow(t, lit){ isoNow.className = 'now' + (lit ? ' lit' : ''); isoNow.innerHTML = '<i></i>'; isoNow.append(t); }
+  function isoTick(){   // 아래 칸의 시각과 손잡이
+    const km = Math.round(kstOf(minute)), hm2 = m=> String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+    isoT.value = Math.min(958, Math.round(minute/2)*2); isoTime.innerHTML = '시계 '+hm2(km)+'<small>진태양시 '+hm2(minute)+'</small>'; isoMo.value = month;
+    if (!iso.active) return; if (!room.ready){ const lit = !!curBits(iso.unit)[Math.max(0, Math.min(239, Math.floor((minute-480)/2)))] && sunAlt > 0; sayNow(lit ? '거실에 해가 들어요' : '거실이 그늘이에요', lit); } roomSend();
   }
-  function isoTick(){
-    const u = iso.unit, I = iso.parts; if (!u || !I) return;
-    const bin = Math.max(0, Math.min(239, Math.floor((minute-480)/2))), lit = !!curBits(u)[bin] && sunAlt > 0;
-    I.apM.color.copy(lin(lit ? '#F2A900' : '#4A5160'));
-    isoNow.className = 'now' + (lit ? ' lit' : ''); isoNow.innerHTML = '<i></i>' + (lit ? '해 듦' : (sunAlt > 0 ? '그늘' : '해 없음'));
-    isoT.value = Math.min(958, Math.round(minute/2)*2); isoTime.textContent = tval.textContent;
+  function isoBarDraw(){   // 시간 막대: 거실 가운데에 해가 드는 때 = 노란색 (협의회 계산)
+    if (!iso.unit) return; const x = isoBar.getContext('2d'), b = curBits(iso.unit); isoBar.width = 480; isoBar.height = 16; for (let i=0;i<240;i++){ x.fillStyle = b[i] ? '#F2AE2E' : '#B4BFCD'; x.fillRect(i*2, 0, 2, 16); }
   }
-  // keep the unit centred in the part of the viewport above the info panel (projection shift, no orbit change)
-  function isoView(){
-    const w = vp.clientWidth, h = vp.clientHeight;
-    if (!iso.active || !w || !h){ if (camera.view && camera.view.enabled){ camera.clearViewOffset(); dirty = true; } vp.style.removeProperty('--focus-panel-h'); return 1; }
-    const ph = Math.min(h*0.6, isoEl.offsetHeight + 10);
-    camera.setViewOffset(w, h, 0, ph/2, w, h); dirty = true; vp.style.setProperty('--focus-panel-h', (ph + 10)+'px');
-    return Math.max(0.35, (h - ph)/h);
+  function isoView(){   // 아래 칸 높이만큼 거실 화면을 줄임
+    if (iso.active && isoEl.offsetHeight) vp.style.setProperty('--focus-panel-h', isoEl.offsetHeight+'px');
   }
-  // pick a viewpoint in front of the living-room face that no other building blocks (rays from the slab to the camera)
-  const camRay = new THREE.Raycaster();
-  function focusCam(u, I, dist){
-    const n = u.w.n, a0 = Math.atan2(n[1], n[0]), tmp = new THREE.Vector3(), dir = new THREE.Vector3();
-    const offs = [-25, 0, -50, 25, 50, -75, 75, -105, 105, 140, -140, 180], els = [0.55, 0.8, 1.1];
-    let best = null, bestScore = -1;
-    for (const e of els) for (const o of offs){
-      const a = a0 + o*Math.PI/180, hz = Math.cos(Math.atan(e)), vy = Math.sin(Math.atan(e));
-      dir.set(Math.cos(a)*hz, vy, Math.sin(a)*hz);
-      let clear = 0;
-      for (const s of [[0,0],[0.7,0],[-0.7,0]]){            // centre and the two ends of the slab
-        const side = new THREE.Vector3(-dir.z, 0, dir.x).normalize().multiplyScalar(s[0]*I.r);
-        tmp.copy(I.c).add(side).addScaledVector(dir, I.r + 1.5);
-        camRay.set(tmp, dir); camRay.far = dist;
-        if (!camRay.intersectObjects(dongMeshes, false).length) clear++;
-      }
-      const score = clear*10 - Math.abs(o)/30 - (e - 0.55)*2;
-      if (score > bestScore){ bestScore = score; best = dir.clone(); }
-      if (clear === 3 && Math.abs(o) <= 25 && e === els[0]) break;
-    }
-    return I.c.clone().addScaledVector(best, dist);
-  }
+  new ResizeObserver(isoView).observe(isoEl);
+  function isoShow(){ const full = root.classList.contains('full'); isoEl.hidden = !iso.active && !full; isoEl.classList.toggle('bare', !iso.active); isoTick(); isoView(); }
+  window.addEventListener('site-full', ()=>{ isoShow(); resize(); });
   function enterIso(u, instant){
-    if (!u) return false;
-    if (!iso.active){ iso.saved = {p:camera.position.clone(), t:controls.target.clone()}; anim = null; }
-    disposeIso();
-    const I = buildIso(u); iso.parts = I; iso.mesh = I.mesh; iso.aux = I.aux; scene.add(I.mesh, I.aux);
-    iso.active = true; iso.unit = u; SITE_ISO.active = true; SITE_ISO.dong = u.dong; SITE_ISO.ho = u.ho;
-    if (selected !== u) select(u); else showUnit(u);
-    dimAll(true); root.classList.add('isolating');
-    // label "210동 1403호" on the slab
-    selLbl.el.hidden = false; selLbl.el.textContent = u.dong+'동 '+u.ho+'호'; selLbl.pos.set(I.c.x, u.y1 + 2.5, I.c.z); lbl1403.el.hidden = true;
-    // HUD first (its height decides the projection shift)
-    const r = u.row, w = u.w;
-    document.getElementById('isoName').textContent = u.dong+'동 '+u.ho+'호';
-    document.getElementById('isoSub').textContent = w.l+'라인 · '+u.f+'층 · '+w.t+' · 거실 '+(w.or || DIR_KO[Math.round(w.az/45)%8])+'향';
-    isoCalcUpd(u);
-    document.getElementById('isoRep').textContent = r[7] < 0 ? '값 없음' : '총 '+fmt(r[5])+' · 연속 '+fmt(r[6])+(r[7] ? ' · 확보' : ' · 미확보');
-    const gs = g23Stat(r); document.getElementById('isoG23').textContent = gs ? (gs.est ? '추산 ' : '')+'총 '+fmt(gs.tot)+' · 연속 '+fmt(gs.con)+(judge(gs) ? ' · 확보' : ' · 미달') : '값 없음';
-    isoEl.hidden = false; const fr = isoView(); hudM.textContent = ISO_HUD; syncIsoPlay();
-    // camera: centred on the unit, far enough to see the whole dong, in front of the living-room face
-    const di = dongInfo[u.dong], up = di.top - I.c.y, dn = I.c.y - u.d.b;
-    const asp = camera.aspect || 1.6, vh = Math.tan(camera.fov*Math.PI/360), hh = vh*asp;
-    const span = Math.max(up, dn, 25)*0.68, wide = Math.max(I.r*3.2, 34);
-    const dist = Math.min(300, Math.max(span/(vh*fr), wide/hh) + I.r);
-    const t1 = I.c.clone(), p1 = focusCam(u, I, dist);
-    controls.autoRotate = false; controls.autoRotateSpeed = 1.2; syncRot();
-    if (instant || reduce || CAP){ camera.position.copy(p1); controls.target.copy(t1); controls.update(); }
-    else anim = {p0:camera.position.clone(), t0:controls.target.clone(), p1, t1, s:performance.now()};
-    unitEl.querySelectorAll('[data-iso]').forEach(b=> b.hidden = true);
-    setMinute(minute); dirty = true;
-    window.dispatchEvent(new CustomEvent('site-focus', {detail:{active:true, dong:u.dong, ho:u.ho}}));
-    return true;
+    if (!u) return false; if (window.REAL && window.REAL.flyStop) window.REAL.flyStop();
+    iso.active = true; iso.unit = u; SITE_ISO.active = false; SITE_ISO.dong = u.dong; SITE_ISO.ho = u.ho; if (selected !== u) select(u); else showUnit(u);
+    root.classList.add('isolating'); roomEl.hidden = false; const r = u.row, w = u.w;
+    document.getElementById('isoName').textContent = u.dong+'동 '+u.ho+'호 거실'; document.getElementById('isoSub').textContent = u.f+'층 · '+w.t+' · '+(w.or || DIR_KO[Math.round(w.az/45)%8])+'향 창';
+    isoCalcUpd(u); document.getElementById('isoRep').textContent = r[7] < 0 ? '값 없음' : '총 '+fmt(r[5])+' · 연속 '+fmt(r[6])+(judge({tot:r[5], con:r[6]}) ? ' · 확보' : ' · 미달');
+    if (!room.fr){ room.ready = false; roomMsg.hidden = false; roomMsg.textContent = '거실 화면을 준비하는 중…'; const f = document.createElement('iframe'); f.title = '거실에서 창을 본 햇빛 화면'; f.src = 'living.html#'+encodeURIComponent(JSON.stringify({s:roomState()})); f.style.visibility = 'hidden'; roomEl.appendChild(f); room.fr = f; }
+    isoShow(); isoBarDraw(); syncIsoPlay(); unitEl.querySelectorAll('[data-iso]').forEach(b=> b.hidden = true);
+    window.dispatchEvent(new CustomEvent('site-room', {detail:{active:true}})); return true;
   }
-  function exitIso(keepCamera){
-    if (!iso.active) return;
-    const S0 = iso.saved; iso.active = false; iso.unit = null; disposeIso(); iso.parts = null;
-    SITE_ISO.active = false; SITE_ISO.dong = null; SITE_ISO.ho = null;
-    dimAll(false); root.classList.remove('isolating'); isoEl.hidden = true; isoView();
-    controls.autoRotate = false;
-    if (S0 && !keepCamera){ if (reduce || CAP){ camera.position.copy(S0.p); controls.target.copy(S0.t); controls.update(); }
-      else anim = {p0:camera.position.clone(), t0:controls.target.clone(), p1:S0.p, t1:S0.t, s:performance.now()}; }
-    lbl1403.el.hidden = false; if (selected) select(selected);
-    unitEl.querySelectorAll('[data-iso]').forEach(b=> b.hidden = false);
-    setMode(mode); setMinute(minute); dirty = true;
-    window.dispatchEvent(new CustomEvent('site-focus', {detail:{active:false, dong:null, ho:null}}));
+  function exitIso(){
+    if (!iso.active) return; stopPlay(); iso.active = false; iso.unit = null; roomEl.hidden = true; root.classList.remove('isolating');
+    if (window.REAL && window.REAL.phone && room.fr){ room.fr.remove(); room.fr = null; room.ready = false; }   // 휴대폰은 메모리를 아끼려고 거실 화면을 닫음
+    if (selected) showUnit(selected); isoShow(); resize(); dirty = true; window.dispatchEvent(new CustomEvent('site-room', {detail:{active:false}}));
   }
-  isoRot.addEventListener('click', ()=>{ controls.autoRotate = !controls.autoRotate; syncRot(); dirty = true; });
-  document.getElementById('isoExit').addEventListener('click', ()=> exitIso());
+  isoMo.innerHTML = MDATES.map((d,i)=> '<option value="'+i+'">'+(i===11 ? '12월 동지' : (i+1)+'월')+'</option>').join(''); isoMo.addEventListener('change', ()=> setMonth(+isoMo.value));
+  document.getElementById('isoExit').addEventListener('click', ()=> exitIso()); goRoom.addEventListener('click', ()=>{ if (selected) enterIso(selected); });
   isoPlay.addEventListener('click', togglePlay);
   isoT.addEventListener('input', ()=>{ stopPlay(); setMinute(+isoT.value); });
   document.addEventListener('keydown', e=>{ if (e.key === 'Escape' && iso.active){ e.preventDefault(); exitIso(); } });
@@ -890,11 +862,11 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     const u = findUnit(q);
     if (!u){
       const g = q.normalize('NFKC').match(/\d+/g) || []; const dk = g[0] && g[0].slice(0,3);
-      findMsg.textContent = '“'+q+'” 세대를 찾지 못했습니다. ' + (D.dongs[dk] ? unitRange(dk) : '201~215동 중 하나를 동-호 형식으로 입력하세요 (예: 210-1403).');
+      findMsg.textContent = '“'+q+'” 세대를 찾지 못했습니다. ' + (D.dongs[dk] ? unitRange(dk) : '201~215동 중 하나를 동-호 형식으로 입력하세요 (예: 205-1201).');
       return;
     }
-    findMsg.textContent = u.dong+'동 '+u.ho+'호를 강조하고 나머지는 흐리게 보여 줍니다. Esc나 “전체 보기로 돌아가기”로 돌아갑니다.';
-    enterIso(u);
+    findMsg.textContent = u.dong+'동 '+u.ho+'호 거실에서 본 모습입니다. “단지로 돌아가기”를 누르면 바깥 화면으로 갑니다.';
+    goView('d'+u.dong, true); enterIso(u);
     const r = vp.getBoundingClientRect(); if (r.top < 0 || r.bottom > window.innerHeight) vp.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'});
   });
   // compass: N and sun azimuth relative to the view direction
@@ -907,6 +879,8 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     if (top !== modTop){ compassEl.style.top = top; modTop = top; }
     if (right !== modRight){ hudEl.style.right = right; modRight = right; }
   }
+  compassEl.removeAttribute('aria-hidden'); compassEl.setAttribute('role','button'); compassEl.tabIndex = 0; compassEl.setAttribute('aria-label','우리 단지 가운데로'); compassEl.title = '누르면 우리 단지 가운데로 돌아갑니다';
+  compassEl.addEventListener('click', goHome); compassEl.addEventListener('keydown', e=>{ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goHome(); } });
   function updCompass(){
     fitAroundModules();
     const fx = controls.target.x - camera.position.x, fz = controls.target.z - camera.position.z;
@@ -917,7 +891,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     sunDot.setAttribute('cx', (Math.sin(sa)*23).toFixed(1)); sunDot.setAttribute('cy', (-Math.cos(sa)*23).toFixed(1));
     sunDot.style.display = sunAlt > 0 ? '' : 'none';
   }
-  const SITE_ISO = {active:false, dong:null, ho:null, dimMaterial, dim:DIM,
+  const SITE_ISO = {active:false, dong:null, ho:null,
     enter: q=> enterIso(typeof q === 'object' && q && q.idx !== undefined ? q : findUnit(q)), exit: ()=> exitIso()};
 
   // ---------- summary table
@@ -941,7 +915,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   monthsEl.innerHTML = MDATES.map((d,i)=> '<button type="button" data-mo="'+i+'" aria-pressed="'+(i===11)+'"'+(i===11?'':' disabled')+' title="'+(i===11?'동지 12월 22일':(i+1)+'월 21일')+'">'+(i+1)+'월</button>').join('');
   function refreshAll(){
     if (selected) showUnit(selected);
-    if (iso.active && iso.unit) isoCalcUpd(iso.unit);
+    if (iso.active && iso.unit){ isoCalcUpd(iso.unit); isoBarDraw(); const r = iso.unit.row; if (r[7] >= 0) document.getElementById('isoRep').textContent = '총 '+fmt(r[5])+' · 연속 '+fmt(r[6])+(judge({tot:r[5], con:r[6]}) ? ' · 확보' : ' · 미달'); }
     setMode(mode); renderMonthly();
   }
   function setMonth(mi){
@@ -955,7 +929,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   }
   function setCrit(c){
     crit = c; critsEl.querySelectorAll('button').forEach(b=> b.setAttribute('aria-pressed', String(b.dataset.c === c)));
-    LEG.calc[1][1] = c==='con' ? '근접(연속 1.5시간 이상)' : c==='tot' ? '근접(총 3시간 이상)' : '근접(연속 1.5시간·총 3시간 이상)';
+    LEG.calc[1][1] = LEG.rep[1][1] = c==='con' ? '근접(연속 1.5시간 이상)' : c==='tot' ? '근접(총 3시간 이상)' : '근접(연속 1.5시간·총 3시간 이상)';
     refreshAll();
   }
   monthsEl.addEventListener('click', e=>{ const b = e.target.closest('button'); if (b && !b.disabled) setMonth(+b.dataset.mo); });
@@ -1004,21 +978,20 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   // ---------- loop
   let dirty = true;
   controls.addEventListener('change', ()=>{ dirty = true; });
-  function resize(){ const w = vp.clientWidth, h = vp.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w/h; isoView(); camera.updateProjectionMatrix(); dirty = true; }
+  function resize(){ const w = vp.clientWidth, h = vp.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); dirty = true; }
   new ResizeObserver(resize).observe(vp);
   function frame(now){
-    if (anim){ const k = Math.min(1,(now-anim.s)/900), e = k<.5? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+    if (anim){ const k = Math.min(1,(now-anim.s)/(anim.ms||900)), e = k<.5? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
       camera.position.lerpVectors(anim.p0, anim.p1, e); controls.target.lerpVectors(anim.t0, anim.t1, e); if (k>=1) anim = null; dirty = true; }
     if (playing){ const dt = Math.min(0.25, (now-lastT)/1000); lastT = now; playM += dt*30;
       if (playM >= 958){ setMinute(958); stopPlay(); } else setMinute(playM); }
     else lastT = now;
-    controls.update();
-    if (dirty && iso.active) DIM_U.uFocusD.value = camera.position.distanceTo(controls.target);
-    if (dirty && !CAP){ renderer.render(scene, camera); placeLabels(); updCompass(); dirty = false; }
+    if (window.REAL && window.REAL.flying && window.REAL.flying()){ anim = null; window.REAL.flyStep(now); } else controls.update();
+    if (!CAP && !iso.active){ const RL = window.REAL; if (RL && RL.active()) RL.step(dirty); else if (dirty) renderer.render(scene, camera); if (dirty){ placeLabels(); updCompass(); dirty = false; } }   // 거실 화면이 덮고 있는 동안 바깥은 쉼
     if (!CAP) requestAnimationFrame(frame);
   }
-  applyTheme(); resize(); setMode('live'); goView(CAP ? 'aerial' : 'aerial', true); setMinute(720); select(U1403);
-  loadEl.hidden = true;
+  applyTheme(); resize(); setMode('live'); goView(CAP ? 'aerial' : 'aerial', true); setMinute(720);
+  if (CAP) loadEl.hidden = true; else window.addEventListener('site-real', ()=>{ loadEl.hidden = true; lastBin = -1; setMode(mode); resize(); });
   if (!CAP) requestAnimationFrame(frame);
   texReady.then(()=>{ hudM.title = texStatus; dirty = true; window.__texStatus = texStatus; });
 
@@ -1027,7 +1000,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     ready: texReady.then(()=> texStatus),
     set(o){ if (o.view) goView(o.view, true); if (o.mode) setMode(o.mode); if (o.minute !== undefined) setMinute(o.minute);
       if (o.select === null) select(null); if (o.iso) enterIso(findUnit(o.iso) || null, true); if (o.iso === null) exitIso();
-      resize(); controls.update(); renderer.render(scene, camera); placeLabels(); updCompass();
+      resize(); controls.update(); if (window.REAL && window.REAL.active()) window.REAL.full(o.n||48); else renderer.render(scene, camera); placeLabels(); updCompass();
       return new Promise(r=> requestAnimationFrame(()=> r(true))); },
     views: Object.keys(VIEWS)
   };
@@ -1043,7 +1016,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
     requestRender: ()=>{ dirty = true; },
     focus: SITE_ISO,
     setMinute: m=> setMinute(+m), getMinute: ()=> minute,
-    setTimeOfDay: m=> setMinute(+m),
+    setTimeOfDay: m=> setMinute(+m), setMode: m=> setMode(m), getMode: ()=> mode, setMonth: m=> setMonth(+m), goHome: ()=> goHome(), roomOpen: ()=> iso.active, select, findUnit: q=> findUnit(q),
     getSun: ()=> ({az:sunAz, alt:sunAlt, dir:sunDir.clone(), intensity:sun.intensity}),
     isPlaying: ()=> playing,
     reducedMotion: reduce
@@ -1052,7 +1025,7 @@ const MODEL = {"meta":{"origin_px":[1142.03,1637.26],"m_per_px":0.17957807069999
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', publish, {once:true}); else setTimeout(publish, 0);
 })();
 </script>
-<script src="trees.js"></script><script src="fade.js"></script><script src="lights.js"></script><script src="signs.js"></script>
+<script src="trees.js"></script><script src="fade.js"></script><script src="lights.js"></script><script src="signs.js"></script><script src="real_plants.js"></script><script src="real.js"></script>
 
 </body>
 </html>
