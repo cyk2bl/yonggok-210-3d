@@ -13,6 +13,11 @@
     function base(x, z) { if (x >= -150 && x <= 291 && z >= -165 && z <= 303) return K.heightIn(x, z); if (x > -264 && x < 378 && z > -552 && z < 354) return bil(0, MN, ML, -264, -552, 3, x, z); return bil(OF, FN, FL, -1008, -1056, 12, x, z); }
     function heightAt(x, z) { if (z < -117 && x > -90 && x < 110) for (var i = 0; i < pads.length; i++) if (inP(x, z, pads[i].p)) return pads[i].y; return base(x, z); }
 
+    function farY(x, z) { var dx = x - 48, dz = z + 48, r = Math.hypot(dx, dz) || 1, c = dx / r, s = dz / r, k = Math.min(1055.5 / Math.max(1e-6, Math.abs(c)), 1007.5 / Math.max(1e-6, Math.abs(s))); if (r <= k) return base(x, z); var R = r - k, t = Math.atan2(s, c), w = Math.min(1, R / 400), m = Math.max(0, (R - 260) / 1500); if (t < 0) t += 6.28318; return base(48 + c * k, -48 + s * k) * (1 - w) + 40 * w + m * (105 + 90 * Math.sin(t * 3 + 1) + 52 * Math.sin(t * 7) + 26 * Math.sin(t * 17) + 12 * Math.sin(t * 41)); }
+    var mo = null; function maskOut(x, z) { // 바깥 도로 그림의 아스팔트 정도 (0~1)
+      if (!mo) mo = [[F.midm, -264, -552, 642, 906], [F.farm, -1008, -1056, 2112, 2016]].map(function (q) { var n = 1024, c = document.createElement('canvas'); c.width = c.height = n; var g = c.getContext('2d'); g.drawImage(q[0].image, 0, 0, n, n); return { d: g.getImageData(0, 0, n, n).data, q: q, n: n }; });
+      for (var i = 0; i < 2; i++) { var o = mo[i], u = Math.floor((x - o.q[1]) / o.q[3] * o.n), v = Math.floor((z - o.q[2]) / o.q[4] * o.n); if (u >= 0 && v >= 0 && u < o.n && v < o.n) return o.d[(v * o.n + u) * 4] / 255; } return 0; }
+
     // ---------- 땅
     function land(o, nx, nz, x0, z0, d, keep, low, mat, name) {
       var P = new Float32Array(nx * nz * 3), N = new Float32Array(nx * nz * 3), I = [], k = 0, i, j, e = d * .6;
@@ -75,7 +80,7 @@
         ' if(ty>.5&&ty<1.5) w=mix(w,ac,step(.84,fract(floor(u/max(1.,L/max(1.,floor(L/3.4))))*.31+vE.w))*.45*(1.-win)); if(vF.x>20.) w=mix(w,ac*.9,smoothstep(vF.x-6.,vF.x-5.8,v)*.5*(1.-win));\n' +
         ' vec3 gc=mix(' + L3('#353f46') + ',' + L3('#8b9296') + ',pow(h21(gId),2.2)); gGl=win*(1.-mu); w=mix(w,gc,win)*(1.-mu*.25); w*=.88+.14*vn(vec2(u*.5,v*.13)+vE.w*30.); w*=mix(.76,1.,smoothstep(-1.,5.,v)); diffuseColor.rgb=w; }',
       rough: 'roughnessFactor=mix(.86,.12,gGl);', metal: 'metalnessFactor=gGl*.15;', normal: '{ vec3 o=vec3(h21(gId+1.3)-.5,0.,h21(gId+4.1)-.5)*.05*gGl; normal=normalize(normal+(viewMatrix*vec4(o,0.)).xyz); }',
-      emis: 'if(uNight>.5&&gGl>0.) totalEmissiveRadiance+=(h21(gId+6.)>.75?vec3(.8,.9,1.):vec3(1.,.7,.38))*gGl*step(.76,h21(gId+2.))*.42;' });
+      emis: 'if(uNight>.5&&gGl>0.){ float shop=step(2.5,vE.z)*step(vE.z,3.5)*step(vQ.y,3.3); totalEmissiveRadiance+=wO(gId,vE.z<1.5?.22:shop>.5?.5:.15)*gGl*mix(.58,1.25,shop); }' });
     (function () {
       var W = new Wall(), det = new Geo(), roof = new Geo(), AW = ['#dcdad3', '#d6d3c9', '#cfd2d3', '#e0dcd0', '#d2cbbf'], LW = ['#c9c3b6', '#b0a798', '#a68d7c', '#95694f', '#8d6a5a', '#c5c4be', '#b4b8b9', '#bba88e', '#a3a09a'], CW = ['#c6c8c8', '#9ea3a6', '#b3aca2', '#d4d2cc', '#7f868b', '#a88f7c'], SW = ['#e0d8c4', '#d8cbb0', '#c98f66', '#dcdcd6'], LR = ['#4f7d64', '#4f7d64', '#5a8a70', '#8c8f8b', '#a3a39d', '#74493f', '#50708a', '#6f7775'], AR = ['#9aa3a6', '#4f8a6a', '#a8abab', '#8f9698'];
       tw.b.forEach(function (b, bi) {
@@ -110,6 +115,6 @@
       run.forEach(function (c, i) { var r = c.r; c.s += c.v * dt * c.d; if (c.s > r.len) c.s -= r.len; else if (c.s < 0) c.s += r.len; var k = c.k || 1; while (k < r.L.length - 1 && r.L[k] < c.s) k++; while (k > 1 && r.L[k - 1] > c.s) k--; c.k = k; var a = r.p[k - 1], b = r.p[k], l = r.L[k] - r.L[k - 1] || 1, f = (c.s - r.L[k - 1]) / l, tx = (b[0] - a[0]) / l, tz = (b[1] - a[1]) / l, x = a[0] + (b[0] - a[0]) * f - tz * c.o * c.d, z = a[1] + (b[1] - a[1]) * f + tx * c.o * c.d, want = Math.atan2(-tz * c.d, tx * c.d); if (c.a === undefined) c.a = want; var da = want - c.a; da = Math.atan2(Math.sin(da), Math.cos(da)); c.a += da * Math.min(1, dt * 3 + (dt ? 0 : 1)); Q.setFromAxisAngle(Y, c.a); M4.compose(V1.set(x, heightAt(x, z) + .05, z), Q, one); mv.setMatrixAt(i, M4); lamp.setMatrixAt(i, M4); }); mv.instanceMatrix.needsUpdate = lamp.instanceMatrix.needsUpdate = true;
     }
     drive(0);
-    return { group: G, heightAt: heightAt, season: season, drive: drive, forest: tw.f, night: function (v) { lamp.visible = v; }, stats: { town: tw.b.length, cars: pk.length + run.length, blobs: sets.map(function (s) { return s[1].length; }) } };
+    return { group: G, heightAt: heightAt, farY: farY, maskOut: maskOut, town: tw, season: season, drive: drive, forest: tw.f, night: function (v) { lamp.visible = v; }, stats: { town: tw.b.length, cars: pk.length + run.length, blobs: sets.map(function (s) { return s[1].length; }) } };
   } };
 })();

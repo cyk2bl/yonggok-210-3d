@@ -5,7 +5,7 @@
 
 - 바로 보기: https://cyk2bl.github.io/yonggok-210-3d/
 - 3D 엔진: three.js r128 (CDN)
-- 구성: `index.html`, `fade.js`, `lights.js`(옥상 경관조명·밤 창 불빛), `signs.js`(벽면 간판), `trees.js`, `tex/`(재질 이미지), `renders/`(블렌더 야간 렌더), `blender/render_night.py`(렌더 스크립트), `sun_months.json`·`tools/compute_months.js`(월별 일조), `real.js`·`real_plants.js`·`real_around.js`·`tex/real/`(실사 화면), `living.html`(거실에서 창을 보는 햇빛 화면)
+- 구성: `index.html`, `fade.js`, `lights.js`(옥상 경관조명·밤 창 불빛), `signs.js`(벽면 간판), `trees.js`, `tex/`(재질 이미지), `renders/`(블렌더 야간 렌더), `blender/render_night.py`(렌더 스크립트), `sun_months.json`·`tools/compute_months.js`(월별 일조), `real.js`·`real_plants.js`·`real_around.js`·`real_night.js`(밤 불빛)·`tex/real/`(실사 화면), `living.html`(거실에서 창을 보는 햇빛 화면)
 
 ## 실사 화면 (2026.12.23)
 
@@ -64,7 +64,11 @@
 
 - 문구·크기는 신청 내용 그대로이고, 붙은 벽과 높이는 모형에서 맞춘 **추정**입니다(받은 심의도서 PDF 일부가 잘려 있어 입면도를 확인하지 못함). 210동은 특히 위치가 불확실합니다.
 - 옥상간판 3개(201·205·208)는 협의 단계에서 불가 회신을 받아 넣지 않았습니다.
-- 밤 창 불빛은 분위기용 무작위 배치이며 실제 입주·점등과 관계없습니다.
+- 밤 창 불빛은 점등식 모습처럼 거의 모든 세대가 켜진 것으로 그렸으며 실제 입주·점등과 관계없습니다.
+
+**밤 풍경 (2026.12.23)** — `real_night.js`
+- 창·길·옥상 조명·하늘의 색과 밝기를 2026.10.31 점등식 사진·드론 영상에 맞췄습니다.
+- 단지 안 가로등·나무 아래 조명·정문 조명, 주변 도로와 주차장 가로등, 먼 시내 불빛을 넣었습니다. **자리·개수와 이웃 아파트의 켜진 창, 먼 시내 건물은 어림**입니다.
 
 **블렌더 렌더** — `renders/night_aerial.png`, `night_d210.png`, `night_d205.png`
 - 웹 화면의 형상을 그대로 내보내 Blender 5.3 Cycles로 렌더했습니다. 입면 유리 띠·조경 투광은 분위기를 위한 표현입니다.
